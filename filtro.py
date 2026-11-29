@@ -6,12 +6,17 @@ from datetime import date, datetime
 FECHA = date(2026, 11, 24)
 LIMITE = 70_000.0
 
-PALABRAS = r"web|pagina web|portal|sede electronica|software|aplicaci(on|ones)|aplicativo|apps?|intranet|" \
-  r"plataforma (digital|web|tecnologica|electronica|online|informatica)|inteligencia artificial|ia generativa|" \
-  r"chatbot|asistente virtual|machine learning|aprendizaje automatico|algoritmo|programa informatico|" \
-  r"licencias? de (uso|software|soporte|suscripcion)|sistemas? de informacion|desarrollo informatico|" \
-  r"ciberseguridad|big data|analitica de datos|comercio electronico|tienda (online|virtual)|e-?commerce|" \
-  r"digitalizacion|transformacion digital|administracion electronica|gestor documental|erp|crm|cms|wordpress"
+# Títulos en castellano, catalán y gallego (161 de las 575 del 24/11 vienen de plataformas autonómicas).
+PALABRAS = r"webs?|pagina web|paxina web|portal|sede electronica|seu electronica|software|programari|" \
+  r"aplicaci(on|ones|o|ons)|aplicativo|aplicatiu|apps?|intranet|" \
+  r"plataforma (digital|web|tecnologica|electronica|online|informatica)|plataforma (para la |de )?gestion|" \
+  r"inteligencia artificial|intel.?ligencia artificial|intelixencia artificial|ia generativa|" \
+  r"chatbot|xatbot|asistente virtual|virtual(es)?|machine learning|aprendizaje automatico|algoritmo|" \
+  r"programa informatico|licencias? de (software|soporte|suscripcion)|licencias? de uso de (software|programas?|aplicaci(on|ones))|" \
+  r"sistemas? de informacion|sistemes d.informacio|desarrollo informatico|ciberseguridad|ciberseguretat|" \
+  r"big data|analitica de datos|comercio electronico|comerc electronic|tienda (online|virtual)|e-?commerce|" \
+  r"digitalizacion|digitalitzacio|transformacion digital|transformacio digital|entorno digital|" \
+  r"administracion electronica|administracio electronica|gestor documental|erp|crm|cms|wordpress"
 RE_PALABRAS = re.compile(rf"\b(?:{PALABRAS})\b")
 RE_IA = re.compile(r"\bIA\b")  # sobre el título original: "IA" en mayúsculas, no "Mediateca"
 
@@ -37,13 +42,21 @@ def fecha_publicacion(l):
 
 
 def importe_base(l):
-    if l.get("importe_sin_iva") is not None:
+    # ponytail: 0,00 € cuenta como ausente (acuerdos marco y concesiones lo publican así)
+    if l.get("importe_sin_iva"):
         return l["importe_sin_iva"], "sin_iva"
-    if l.get("valor_estimado") is not None:
+    if l.get("valor_estimado"):
         return l["valor_estimado"], "valor_estimado"
-    if l.get("importe_con_iva") is not None:
+    if l.get("importe_con_iva"):
         return round(l["importe_con_iva"] / 1.21, 2), "con_iva/1.21"
     return None, "sin_importe"
+
+
+def _solo_pliegos(l, fecha):
+    """Sin anuncio de licitación (DOC_CN) pero con pliegos (DOC_CD) publicados ese día."""
+    an = l.get("anuncios") or []
+    return (not any(a.get("tipo") == "DOC_CN" for a in an)
+            and any(a.get("tipo") == "DOC_CD" and (a.get("fecha") or "")[:10] == fecha.isoformat() for a in an))
 
 
 def es_tic(l):
@@ -87,20 +100,31 @@ def _avisos(l, origen, limite):
     return av
 
 
+def _ficha(l, motivo, limite):
+    base, origen = importe_base(l)
+    return {**l, "motivo_tic": motivo, "importe_base": base, "origen_importe": origen,
+            "avisos": _avisos(l, origen, limite)}
+
+
 def seleccionar(vivas, fecha=FECHA, limite=LIMITE):
     embudo = {"entradas_vivas": len(vivas), "publicadas_dia": 0, "tic": 0, "bajo_limite": 0, "frontera": 0}
     candidatas, frontera = [], []
     for l in vivas.values():
         if fecha_publicacion(l) != fecha:
+            if l.get("estado") in ("PUB", "EV") and _solo_pliegos(l, fecha) and (motivo := es_tic(l)):
+                d = _ficha(l, motivo, limite)
+                d["motivo_frontera"] = ("sin anuncio de licitación: solo pliegos publicados el día "
+                                        f"(procedimiento {l.get('procedimiento')})")
+                embudo["frontera"] += 1
+                frontera.append(d)
             continue
         embudo["publicadas_dia"] += 1
         motivo = es_tic(l)
         if not motivo:
             continue
         embudo["tic"] += 1
-        base, origen = importe_base(l)
-        d = {**l, "motivo_tic": motivo, "importe_base": base, "origen_importe": origen,
-             "avisos": _avisos(l, origen, limite)}
+        d = _ficha(l, motivo, limite)
+        base = d["importe_base"]
         if base is not None and base < limite:
             embudo["bajo_limite"] += 1
             candidatas.append(d)

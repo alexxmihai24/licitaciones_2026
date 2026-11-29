@@ -32,12 +32,29 @@ def test_importe_base():
     assert importe_base(lic(importe_sin_iva=None, valor_estimado=None, importe_con_iva=None)) == (None, "sin_importe")
 
 
+def test_importe_cero_es_sin_importe():
+    # Acuerdos marco y concesiones publican 0,00 €: no es un importe < 70k
+    assert importe_base(lic(importe_sin_iva=0.0, valor_estimado=0.0, importe_con_iva=0.0)) == (None, "sin_importe")
+    assert importe_base(lic(importe_sin_iva=0.0, valor_estimado=50000.0)) == (50000.0, "valor_estimado")
+
+
 def test_es_tic():
     assert es_tic(lic(cpv=["72413000"])) == "CPV 72413000"
     assert es_tic(lic(cpv=["79340000"], titulo="Mantenimiento de la Aplicación de gestión")) == "palabra: aplicacion"
     assert es_tic(lic(cpv=["79340000"], titulo="Chatbot con IA para atención ciudadana")) is not None
     assert es_tic(lic(cpv=["32000000"], titulo="Suministro de equipos para la Mediateca")) is None
     assert es_tic(lic(cpv=["43000000"], titulo="Alquiler de plataforma elevadora")) is None
+
+
+def test_es_tic_plurales_y_lenguas_cooficiales():
+    t = lambda titulo: es_tic(lic(cpv=["79340000"], titulo=titulo))
+    assert t("Dinamización digital de las webs y redes sociales") == "palabra: webs"
+    assert t("Manteniment de l'aplicació de gestió tributària") == "palabra: aplicacio"
+    assert t("Subscripció de llicències del programari BIMcollab") == "palabra: programari"
+    assert t("Assistent basat en intel·ligència artificial generativa") is not None
+    assert t("Suministro de una plataforma para la gestión de clubs de lectura virtuales") is not None
+    assert t("Comunicación y gestión del entorno digital del Mobility Lab") is not None
+    assert t("Licencia de uso común especial del dominio público para la barra-bar de la Carpa") is None
 
 
 def test_ultima_version_y_borrados():
@@ -59,3 +76,12 @@ def test_seleccionar():
     assert {c["id"] for c in r["candidatas"]} == {"ok", "iva"}
     assert "con IVA ≥ 70.000 €" in next(c for c in r["candidatas"] if c["id"] == "iva")["avisos"]
     assert r["frontera"][0]["id"] == "caro" and "lote" in r["frontera"][0]["motivo_frontera"]
+
+
+def test_frontera_solo_pliegos_del_dia():
+    # Procedimiento restringido en evaluación: sin DOC_CN, pero los pliegos se publican el día → frontera, no candidata
+    sin_cn = lic(id="r", estado="EV", procedimiento="2",
+                 anuncios=[{"tipo": "DOC_CD", "medio": "Perfil del contratante", "fecha": "2026-11-24"}])
+    r = seleccionar({"r": sin_cn})
+    assert r["embudo"]["publicadas_dia"] == 0 and r["embudo"]["frontera"] == 1 and not r["candidatas"]
+    assert "sin anuncio de licitación" in r["frontera"][0]["motivo_frontera"]

@@ -1,0 +1,78 @@
+{
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997611": {
+  "grupo": "periferico",
+  "motivo": "Soporte de microinformática y mantenimiento de aplicaciones ya existentes; no es desarrollo nuevo."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997613": {
+  "grupo": "periferico",
+  "motivo": "Soporte de licencias de un producto de terceros (CA Plex): lo gana un partner del fabricante."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997632": {
+  "grupo": "periferico",
+  "motivo": "Suscripción de un software comercial concreto (Invox, dictado por voz): reventa de licencias."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997641": {
+  "grupo": "periferico",
+  "motivo": "SaaS de un producto de terceros (GLPI) con suscripción de licencias; puede incluir implantación."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997661": {
+  "grupo": "periferico",
+  "motivo": "Suscripción de licencias de un programa concreto (BIMcollab): reventa."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997668": {
+  "grupo": "nucleo",
+  "motivo": "IA aplicada: clasificación automática de documentos y chatbot con IA generativa en la intranet municipal."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997673": {
+  "grupo": "periferico",
+  "motivo": "Anonimización de documentos para el Portal de Transparencia: servicio técnico documental, automatizable con IA."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997692": {
+  "grupo": "periferico",
+  "motivo": "Comunicación y gestión del entorno digital (web y redes): más marketing que desarrollo, cerca del SEO y branding."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997733": {
+  "grupo": "periferico",
+  "motivo": "Renovación de suscripciones Red Hat: reventa de licencias."
+ },
+ "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997736": {
+  "grupo": "nucleo",
+  "motivo": "Oficina técnica de proyectos web del ICUB: análisis, planificación y definición de soluciones web."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008927": {
+  "grupo": "periferico",
+  "motivo": "Mantenimiento de un sistema existente (control de presencia y firma biométrica) de un fabricante concreto."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009380": {
+  "grupo": "periferico",
+  "motivo": "Sobre todo hardware, con una licencia de AutoCAD LT: suministro, no desarrollo."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009401": {
+  "grupo": "periferico",
+  "motivo": "SaaS de un producto de terceros (a3innuva nómina) con mantenimiento: para distribuidores."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009461": {
+  "grupo": "periferico",
+  "motivo": "Licencias de Autodesk AEC Collection con soporte: reventa."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009630": {
+  "grupo": "fuera",
+  "motivo": "Línea de fibra e internet con firewall en Londres: telecomunicaciones, no software."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009773": {
+  "grupo": "fuera",
+  "motivo": "Sistema de megafonía: equipamiento audiovisual; el CPV 48952000 engaña."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009788": {
+  "grupo": "periferico",
+  "motivo": "Licencia de ChemDraw con soporte: reventa."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009809": {
+  "grupo": "periferico",
+  "motivo": "Licencias de DocuWare con una bolsa de horas técnicas: reventa e implantación de un producto concreto."
+ },
+ "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009879": {
+  "grupo": "periferico",
+  "motivo": "Plataforma de clubs de lectura virtuales con licencias de ebooks: producto de terceros, aunque podría desarrollarse a medida."
+ }
+}
