@@ -1,4 +1,4 @@
-"""Reto licitaciones 24/11/2026. Uso: python pipeline.py {descargar|seleccionar}"""
+"""Reto licitaciones 24/11/2026. Uso: python pipeline.py {descargar|seleccionar|pliegos|validar [slug...]}"""
 import argparse
 import gzip
 import json
@@ -8,9 +8,11 @@ from pathlib import Path
 import codice
 import feeds
 import filtro
+from pliegos import a_texto, descargar_docs, paginas_relevantes, slug, validar_extract
 
 DATA = Path("data")
 RAW = DATA / "raw"
+DOCS = DATA / "docs"
 HASTA = datetime(2026, 11, 23, tzinfo=timezone(timedelta(hours=1)))
 FUENTES = (("placsp", feeds.URL_PLACSP), ("agregadas", feeds.URL_AGREGADAS))
 
@@ -59,10 +61,57 @@ def seleccionar(_):
     print(json.dumps(r["embudo"], ensure_ascii=False), f"| entradas leídas {len(lics)}, eliminadas {len(eliminadas)}")
 
 
+def _seleccionadas():
+    """Candidatas que el triaje deja dentro (núcleo y periférico), con su grupo."""
+    sel, tri = _leer("seleccion.json"), _leer("triaje.json")
+    faltan = [c["expediente"] for c in sel["candidatas"] if c["id"] not in tri]
+    if faltan:
+        raise SystemExit(f"Faltan en triaje.json: {faltan}")
+    return [{**c, "grupo": tri[c["id"]]["grupo"], "motivo_grupo": tri[c["id"]]["motivo"]}
+            for c in sel["candidatas"] if tri[c["id"]]["grupo"] != "fuera"]
+
+
+def pliegos(_):
+    for c in _seleccionadas():
+        d = DOCS / slug(c)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "feed.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
+        docs = descargar_docs(c, d)
+        partes, total = [], 0
+        for doc in docs:
+            if not doc["ruta"]:
+                continue
+            txt = a_texto(doc["ruta"])
+            Path(doc["ruta"]).with_suffix(".txt").write_text(txt, encoding="utf-8")
+            total += len(txt)
+            partes.append(f"##### {doc['tipo']} · {doc['nombre']} ({Path(doc['ruta']).name}) #####\n{paginas_relevantes(txt)}")
+        (d / "relevante.txt").write_text("\n\n".join(partes), encoding="utf-8")
+        marcas = (["ESCANEADO?"] if total < 1000 else []) + ([] if any(x["tipo"] == "PCAP" for x in docs) else ["SIN PCAP"])
+        print(f"{slug(c)} | {len(docs)} docs | {','.join(x['formato'] for x in docs)} | {total} car. | {' '.join(marcas)}")
+
+
+def validar(a):
+    errores = 0
+    for c in _seleccionadas():
+        s = slug(c)
+        if a.slugs and s not in a.slugs:
+            continue
+        ruta = DATA / "extract" / f"{s}.json"
+        probs = validar_extract(json.loads(ruta.read_text(encoding="utf-8"))) if ruta.exists() else ["sin JSON"]
+        errores += len(probs)
+        if probs:
+            print(f"{s}: {'; '.join(probs)}")
+    print(f"{errores} errores")
+    raise SystemExit(1 if errores else 0)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar)):
+    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar), ("pliegos", pliegos)):
         sub.add_parser(nombre).set_defaults(fn=fn)
+    v = sub.add_parser("validar")
+    v.add_argument("slugs", nargs="*")
+    v.set_defaults(fn=validar)
     a = ap.parse_args()
     a.fn(a)
