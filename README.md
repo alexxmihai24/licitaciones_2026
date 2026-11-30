@@ -7,7 +7,7 @@ Reto técnico del proceso de selección **FDE de licitaciones** de Impulsax. El 
 - cierre
 
 **Resultado:**
-- [`web/index.html`](web/index.html): la mini web.
+- **Mini web:** https://alexxmihai24.github.io/licitaciones_2026/ (el código está en [`web/index.html`](web/index.html)).
 - [`out/licitaciones_2026-11-24.xlsx`](out/licitaciones_2026-11-24.xlsx): Excel con las hojas Licitaciones, Baremos, Frontera y Método.
 - [`out/informe_licitaciones_2026-11-24.pdf`](out/informe_licitaciones_2026-11-24.pdf): la misma web en PDF.
 
