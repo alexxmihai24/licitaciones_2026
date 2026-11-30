@@ -1,0 +1,69 @@
+# Licitaciones de web, software e IA del 24/11/2026
+
+Reto técnico del proceso de selección **FDE de licitaciones** de Impulsax. El objetivo es encontrar todas las licitaciones publicadas en España el 24 de noviembre de 2026 relacionadas con desarrollo web, software e inteligencia artificial, por debajo de 70.000 €. De cada una se extraen de los pliegos estos 4 bloques:
+- qué piden
+- cuánto pagan
+- baremo, con la fórmula del precio y la baja temeraria
+- cierre
+
+**Resultado:**
+- [`web/index.html`](web/index.html): la mini web.
+- [`out/licitaciones_2026-11-24.xlsx`](out/licitaciones_2026-11-24.xlsx): Excel con las hojas Licitaciones, Baremos, Frontera y Método.
+- [`out/informe_licitaciones_2026-11-24.pdf`](out/informe_licitaciones_2026-11-24.pdf): la misma web en PDF.
+
+## El embudo
+
+| Paso | Cuántas |
+|---|---|
+| Entradas leídas en los feeds oficiales (22–29/11) | 20.044 |
+| Licitaciones distintas, en su última versión | 17.973 |
+| Con anuncio de licitación publicado el 24/11 | 575 (414 PLACSP + 161 plataformas autonómicas) |
+| De web, software o IA (por CPV o por título) | 43 |
+| Por debajo de 70.000 € sin IVA | 19 |
+| Tras el triaje (2 núcleo, 15 periféricas) | 17, más 2 descartadas y 2 casos frontera |
+
+## Cómo se ejecuta
+
+Requisitos:
+- Python 3.11 con `requests`, `openpyxl` y `pytest`.
+- `pdftotext` (poppler o xpdf).
+- Microsoft Edge, solo para generar el PDF.
+
+```bash
+python pipeline.py descargar     # recorre los feeds ATOM oficiales hasta el 23/11 (caché en data/raw)
+python pipeline.py seleccionar   # fecha + tema + importe → data/seleccion.json y data/candidatas.md
+#   triaje (humano + IA)         → data/triaje.json
+python pipeline.py pliegos       # descarga PCAP/PPT desde los enlaces del feed y saca el texto por página
+#   extracción con subagentes    → data/extract/<slug>.json
+python pipeline.py validar       # comprueba el esquema de cada ficha
+python pipeline.py informe       # Excel + web + PDF
+python -m pytest -q              # 22 tests
+```
+
+## Cómo está hecho
+
+| Fichero | Qué hace |
+|---|---|
+| `feeds.py` | Recorre la cadena `rel="next"` de los feeds ATOM de PLACSP, con caché y parada por fecha |
+| `codice.py` | Convierte cada entrada CODICE en un dict: expediente, órgano, importes, CPV, lotes, cierre, criterios, documentos, anuncios |
+| `filtro.py` | Reglas de selección: fecha del anuncio, importe, tema (CPV y palabras clave en castellano, catalán y gallego) y frontera |
+| `pliegos.py` | Descarga de pliegos, texto por página, páginas relevantes y validación del JSON |
+| `informe.py` + `plantilla.html` | Excel, mini web y PDF |
+
+## Decisiones
+
+- **Fuente oficial, sin scraping.** El robots.txt de PLACSP dice `Disallow: /` para el portal. Por eso uso sus **feeds de datos abiertos** y los documentos que el propio feed enlaza, a una petición por segundo y con un User-Agent identificable. Por el art. 347 de la LCSP, toda licitación española llega a PLACSP, directa o agregada desde las plataformas autonómicas, así que con dos feeds se cubre España. TED no aplica: por debajo de 70.000 € no se alcanza el umbral europeo.
+- **Fecha:** cuenta el anuncio de licitación (DOC_CN) publicado en el perfil del contratante. Si una licitación se rectificó después, manda la primera fecha.
+- **Importe:** presupuesto base de licitación sin IVA. Hay un aviso cuando con IVA o por valor estimado se pasa de 70.000 €.
+- **Tema:** CPV 72 o 48, o palabras clave en el título. Después hay un triaje a mano en tres grupos: núcleo, periférica y fuera.
+- **Pliegos:** cada dato lleva su página. Si no está en el pliego, se escribe «No consta» en lugar de inventarlo. Se validó a mano una muestra contra el PDF.
+
+## Límites conocidos
+
+- **Galicia (AMTEGA):** el feed no enlaza los pliegos y el robots.txt de su plataforma no permite descargarlos de forma automatizada. Quedan pendientes de descarga manual.
+- **Cierre:** casi ningún pliego da la fecha, solo un plazo. La fecha y la hora salen del anuncio oficial.
+- **Filtro:** mira el CPV y el título. Una licitación con un CPV ajeno y un título genérico podría escaparse. Se auditaron a mano 42 títulos dudosos del día.
+
+## Siguiente paso
+
+Ejecución diaria, plataformas autonómicas y SaaS: pendiente.
