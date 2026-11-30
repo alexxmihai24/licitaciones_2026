@@ -11,7 +11,7 @@ Reto técnico del proceso de selección **FDE de licitaciones** de Impulsax. El 
 
 | | |
 |---|---|
-| **Informe web** | https://licitaciones-neon-ten.vercel.app |
+| **Informe web** | https://alexxmihai24.github.io/licitaciones_2026/ |
 | **Excel** | [`out/licitaciones_2026-11-24.xlsx`](out/licitaciones_2026-11-24.xlsx), con las hojas Licitaciones, Baremos, Frontera y Método |
 | **PDF** | [`out/informe_licitaciones_2026-11-24.pdf`](out/informe_licitaciones_2026-11-24.pdf), el informe web listo para imprimir |
 | **Especificación** | [`SPEC.md`](SPEC.md): objetivo, alcance, stack, estructura, reglas y pasos |
