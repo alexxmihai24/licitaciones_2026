@@ -115,6 +115,9 @@ def generar_informe(_):
     informe.html(datos, Path("web/index.html"))
     informe.pdf(Path("web/index.html"), Path("out/informe_licitaciones_2026-11-24.pdf"))
     sin = [f["expediente"] for f in datos["licitaciones"] if not f["extract"]]
+    raros = sorted({f.get("procedimiento") for f in datos["licitaciones"]} - set(informe.PROCEDIMIENTOS) - {None})
+    if raros:
+        print(f"Códigos de procedimiento fuera de la lista oficial: {raros}")
     print(f"{len(datos['licitaciones'])} fichas ({len(sin)} sin extracción: {sin}) -> out/*.xlsx, web/index.html, out/*.pdf")
 
 

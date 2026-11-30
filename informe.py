@@ -14,7 +14,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from filtro import FECHA, LIMITE
+from filtro import FECHA, LIMITE, iva_mal_rotulado
 from pliegos import slug
 
 RAIZ = Path(__file__).parent
@@ -39,6 +39,8 @@ def _codigos(nombre):
 
 
 PROCEDIMIENTOS = _codigos("SyndicationTenderingProcessCode-2.07.gc")
+# El feed usa el código 14, que no está en la lista oficial 2.07; los 4 pliegos que lo llevan citan el art. 159.6 LCSP.
+PROCEDIMIENTOS_DEDUCIDOS = {"14": "Abierto simplificado abreviado (art. 159.6 LCSP)"}
 
 
 # ---------- utilidades de formato ----------
@@ -74,7 +76,12 @@ def _ex(f):
 
 
 def _sin_iva(f):
-    return _num((_ex(f).get("cuanto_pagan") or {}).get("sin_iva")) or _num(f.get("importe_base"))
+    pliego = _num((_ex(f).get("cuanto_pagan") or {}).get("sin_iva"))
+    if pliego:
+        return pliego
+    if iva_mal_rotulado(f):  # el feed rotula como «sin IVA» un importe con IVA
+        return round(f["importe_sin_iva"] / 1.21, 2)
+    return _num(f.get("importe_base"))
 
 
 def _con_iva(f):
@@ -98,7 +105,10 @@ def _encaje(f):
 
 
 def _proc(f):
-    return PROCEDIMIENTOS.get(f.get("procedimiento")) or _txt(f.get("procedimiento"))
+    c = f.get("procedimiento")
+    if not c:
+        return "No consta"
+    return PROCEDIMIENTOS.get(c) or PROCEDIMIENTOS_DEDUCIDOS.get(c) or f"código {c} (no figura en la lista oficial)"
 
 
 def _plataforma(f):
@@ -126,7 +136,8 @@ def cargar(dir_data):
     orden = {"nucleo": 0, "periferico": 1}
     fichas.sort(key=lambda f: (orden.get(f["grupo"], 2), f.get("cierre") or "9999"))
     return {"generado": datetime.now().isoformat(timespec="seconds"), "embudo": sel["embudo"],
-            "licitaciones": fichas, "frontera": sel["frontera"], "fuera": fuera, "notas": notas}
+            "licitaciones": fichas, "frontera": sel["frontera"], "fuera": fuera,
+            "excluidas": sel.get("excluidas") or [], "notas": notas}
 
 
 # ---------- Excel ----------
@@ -170,10 +181,13 @@ def _enlazar(ws, fila, col, url):
 def excel(datos, ruta):
     wb = Workbook()
     ws = _hoja(wb, "Licitaciones", COLS, primera=True)
+    sin_pliego = datos["notas"].get("sin_pliego") or {}
     for f in datos["licitaciones"]:
         ex = _ex(f)
         cp, ci = ex.get("cuanto_pagan") or {}, ex.get("cierre") or {}
         alertas = (ex.get("alertas") or []) + (f.get("avisos") or [])
+        if not ex:
+            alertas.append(sin_pliego.get(f["slug"]) or _motivo_sin_extract(f))
         ws.append([GRUPO.get(f["grupo"], f["grupo"]), _txt(_encaje(f)), f["expediente"], f["organo"], f["titulo"],
                    "Abrir", "PLACSP" if f["fuente"] == "placsp" else "Autonómica", " ".join(f.get("cpv") or []),
                    _proc(f), _sin_iva(f) or "No consta", _con_iva(f) or "No consta",
@@ -197,6 +211,7 @@ def excel(datos, ruta):
                                 ("Importe sin IVA", 16), ("Cierre", 18), ("Motivo", 70), ("Enlace", 11)])
     otras = [(f, f.get("motivo_frontera")) for f in datos["frontera"]]
     otras += [(f, f"Descartada en el triaje: {f.get('motivo_grupo')}") for f in datos["fuera"]]
+    otras += [(f, f"Excluida: {f.get('motivo_exclusion')}") for f in datos.get("excluidas") or []]
     for f, motivo in otras:
         wf.append([f["expediente"], f["titulo"], f["organo"], _num(f.get("importe_base")) or "No consta",
                    _fecha_es(f.get("cierre")) or "No consta", _txt(motivo), "Abrir"])
@@ -302,12 +317,26 @@ def _bloque(titulo, cuerpo, fuente=None, ancho=False):
     return f'<section class="bloque{" ancho" if ancho else ""}"><h4>{e(titulo)}</h4>{cuerpo}{pie}</section>'
 
 
+def _motivo_sin_extract(f):
+    if not f.get("docs"):
+        return "El feed oficial no enlaza los pliegos de esta licitación."
+    return "Los pliegos de esta licitación no se pudieron leer de forma automática."
+
+
+def _plazo(faltan):
+    if faltan is None:
+        return ""
+    if faltan < 0:
+        return " (cerrada)"
+    return " (cierra hoy)" if faltan == 0 else (" (en 1 día)" if faltan == 1 else f" (en {faltan} días)")
+
+
 def _ficha(f, hoy, sin_pliego):
     ex = _ex(f)
     cp, ci, fu = ex.get("cuanto_pagan") or {}, ex.get("cierre") or {}, ex.get("fuentes") or {}
     d = _dia_cierre(f)
     faltan = (d - hoy).days if d else None
-    plazo = "" if faltan is None else (" (cerrada)" if faltan < 0 else f" (en {faltan} días)")
+    plazo = _plazo(faltan)
     urg = ' class="urgente"' if faltan is not None and 0 <= faltan <= 3 else ""
     cab = (f'<header><p class="pestana"><span>Expediente</span>{e(f["expediente"])}</p>'
            f'<h3 title="{e(f["titulo"])}">{e(_corto(f["titulo"], 220))}</h3>'
@@ -322,7 +351,7 @@ def _ficha(f, hoy, sin_pliego):
            f'Seleccionada por {e(f.get("motivo_tic"))}; CPV {e(" ".join(f.get("cpv") or []))}.'
            + (f' Avisos del feed: {e("; ".join(avisos))}.' if avisos else "") + "</p>")
     if not ex:
-        motivo = sin_pliego.get(f["slug"]) or "El feed oficial no enlaza los pliegos de esta licitación."
+        motivo = sin_pliego.get(f["slug"]) or _motivo_sin_extract(f)
         return (f'<article class="ficha {e(f["grupo"])}" id="{e(f["slug"])}">{cab}'
                 f'<p class="aviso">{e(motivo)} Con IVA: {e(eur(_con_iva(f)))}; valor estimado: '
                 f'{e(eur(f.get("valor_estimado")))}; cierre según el anuncio: {e(_cierre_txt(f))}.</p>{pie}</article>')
@@ -367,7 +396,10 @@ def _frontera(datos):
     return ("<h3>Casos frontera</h3>"
             + _tabla_simple([fila(f, f.get("motivo_frontera")) for f in datos["frontera"]], cab)
             + '<h3 style="margin-top:28px">Descartadas en el triaje</h3>'
-            + _tabla_simple([fila(f, f.get("motivo_grupo")) for f in datos["fuera"]], cab))
+            + _tabla_simple([fila(f, f.get("motivo_grupo")) for f in datos["fuera"]], cab)
+            + '<h3 style="margin-top:28px">Excluidas por importe o por ser anuncio previo</h3>'
+            + '<p class="intro">Del mismo día y del mismo tema, fuera por la regla del reto. Están aquí para que se puedan contrastar.</p>'
+            + _tabla_simple([fila(f, f.get("motivo_exclusion")) for f in datos.get("excluidas") or []], cab))
 
 
 def _metodo(datos):
@@ -389,12 +421,13 @@ def _metodo(datos):
         "Fecha: cuenta la del anuncio de licitación en el perfil del contratante. Si una licitación se rectificó "
         "después, manda la primera fecha.",
         "Tema: CPV 72 (servicios TI) o 48 (software), o palabras clave en el título en castellano, catalán y gallego. "
-        "Después revisé a mano las candidatas: núcleo (desarrollo, web o IA), periféricas (licencias, SaaS, soporte) y fuera.",
+        "Después, Claude Code clasificó cada candidata con un motivo de una línea: núcleo (desarrollo, web o IA), "
+        "periféricas (licencias, SaaS, soporte) o fuera. La clasificación está en data/triaje.json para revisarla.",
         "Importe: presupuesto base de licitación sin IVA por debajo de 70.000 €. Aviso cuando con IVA o el valor estimado "
         "superan esa cifra; las licitaciones mayores con lotes pequeños van a frontera.",
         "Pliegos: descargué el PCAP y el PPT desde los enlaces del propio feed, saqué el texto página a página y lo "
         "leyeron subagentes de Claude Code en paralelo, con la obligación de citar página y escribir «No consta» antes que inventar.",
-        "Verificación: validación automática de cada ficha y comprobación a mano de una muestra contra el PDF.",
+        "Verificación: validación automática del esquema de cada ficha y contraste de una muestra (3 fichas) con el texto del pliego.",
     ]
     limites = datos["notas"].get("limites") or []
     return (f'<ol class="embudo">{embudo}</ol>'
@@ -410,7 +443,8 @@ def html(datos, ruta):
     notas = datos["notas"]
     n_nucleo = sum(1 for f in fichas if f["grupo"] == "nucleo")
     intro = (f"{len(fichas)} licitaciones: {n_nucleo} de núcleo (desarrollo, web o IA) y {len(fichas) - n_nucleo} "
-             "periféricas (licencias, SaaS o soporte), ordenadas por grupo y fecha de cierre. Importes sin IVA según el pliego.")
+             "periféricas (licencias, SaaS o soporte), ordenadas por grupo y fecha de cierre. Importes sin IVA según el "
+             "pliego o, si no hay pliego, según el anuncio.")
     parrafos = [p.strip() for p in (notas.get("nota") or "").split("\n\n") if p.strip()]
     nota = "".join(f"<p>{e(p)}</p>" for p in parrafos)
     autor = notas.get("autor") or "Alexandru"

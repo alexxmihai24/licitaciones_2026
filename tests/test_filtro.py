@@ -78,6 +78,25 @@ def test_seleccionar():
     assert r["frontera"][0]["id"] == "caro" and "lote" in r["frontera"][0]["motivo_frontera"]
 
 
+def test_aviso_iva_mal_rotulado():
+    # Galicia: el feed da 29.040 € como "sin IVA", pero es el valor estimado (24.000) × 1,21
+    av = seleccionar({"g": lic(id="g", importe_sin_iva=29040.0, valor_estimado=24000.0, importe_con_iva=None)})["candidatas"][0]["avisos"]
+    assert any("parece incluir el IVA" in a for a in av)
+    assert not any("IVA" in a for a in seleccionar({"ok": lic(id="ok")})["candidatas"][0]["avisos"])
+
+
+def test_excluidas_con_motivo():
+    # Toda exclusión del día deja rastro: TIC por importe y anuncios previos TIC
+    r = seleccionar({
+        "caro": lic(id="caro", importe_sin_iva=90000.0),
+        "previo": lic(id="previo", estado="PRE",
+                      anuncios=[{"tipo": "DOC_PIN", "medio": "Perfil del contratante", "fecha": "2026-11-24"}]),
+    })
+    motivos = {d["id"]: d["motivo_exclusion"] for d in r["excluidas"]}
+    assert "90.000,00 €" in motivos["caro"] and "anuncio previo" in motivos["previo"]
+    assert not r["candidatas"] and not r["frontera"]
+
+
 def test_frontera_solo_pliegos_del_dia():
     # Procedimiento restringido en evaluación: sin DOC_CN, pero los pliegos se publican el día → frontera, no candidata
     sin_cn = lic(id="r", estado="EV", procedimiento="2",

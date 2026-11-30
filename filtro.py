@@ -33,6 +33,16 @@ def _eur0(x):
     return f"{x:,.0f}".replace(",", ".") + " €"
 
 
+def _eur2(x):
+    return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+
+
+def iva_mal_rotulado(l):
+    """El «sin IVA» del feed es el valor estimado × 1,21: imposible si fuera sin IVA (el presupuesto no supera al VE)."""
+    sin, ve = l.get("importe_sin_iva"), l.get("valor_estimado")
+    return bool(sin and ve and abs(sin - ve * 1.21) < 1)
+
+
 def fecha_publicacion(l):
     """Primera fecha del anuncio de licitación (DOC_CN) en el perfil del contratante; si no hay, en cualquier medio."""
     cn = [a for a in l.get("anuncios") or [] if a.get("tipo") == "DOC_CN" and a.get("fecha")]
@@ -50,6 +60,12 @@ def importe_base(l):
     if l.get("importe_con_iva"):
         return round(l["importe_con_iva"] / 1.21, 2), "con_iva/1.21"
     return None, "sin_importe"
+
+
+def _previo_del_dia(l, fecha):
+    """Anuncio previo (DOC_PIN*) publicado ese día: se cita como excluido, no es una licitación."""
+    return any((a.get("tipo") or "").startswith("DOC_PIN") and (a.get("fecha") or "")[:10] == fecha.isoformat()
+               for a in l.get("anuncios") or [])
 
 
 def _solo_pliegos(l, fecha):
@@ -95,6 +111,9 @@ def _avisos(l, origen, limite):
         av.append(f"valor estimado ≥ {_eur0(limite)}")
     if origen in ("valor_estimado", "con_iva/1.21"):
         av.append(f"importe deducido de {origen}")
+    if iva_mal_rotulado(l):
+        av.append(f"el importe «sin IVA» del feed ({_eur2(l['importe_sin_iva'])}) parece incluir el IVA: "
+                  "es el valor estimado × 1,21")
     if l.get("estado") != "PUB":
         av.append(f"estado actual: {l.get('estado')}")
     return av
@@ -108,7 +127,7 @@ def _ficha(l, motivo, limite):
 
 def seleccionar(vivas, fecha=FECHA, limite=LIMITE):
     embudo = {"entradas_vivas": len(vivas), "publicadas_dia": 0, "tic": 0, "bajo_limite": 0, "frontera": 0}
-    candidatas, frontera = [], []
+    candidatas, frontera, excluidas = [], [], []
     for l in vivas.values():
         if fecha_publicacion(l) != fecha:
             if l.get("estado") in ("PUB", "EV") and _solo_pliegos(l, fecha) and (motivo := es_tic(l)):
@@ -117,6 +136,10 @@ def seleccionar(vivas, fecha=FECHA, limite=LIMITE):
                                         f"(procedimiento {l.get('procedimiento')})")
                 embudo["frontera"] += 1
                 frontera.append(d)
+            elif _previo_del_dia(l, fecha) and (motivo := es_tic(l)):
+                d = _ficha(l, motivo, limite)
+                d["motivo_exclusion"] = "anuncio previo: todavía no es una licitación abierta"
+                excluidas.append(d)
             continue
         embudo["publicadas_dia"] += 1
         motivo = es_tic(l)
@@ -136,7 +159,9 @@ def seleccionar(vivas, fecha=FECHA, limite=LIMITE):
         elif lotes:
             d["motivo_frontera"] = f"lote(s) < {_eur0(limite)}: " + "; ".join(lo["titulo"] or lo["id"] or "?" for lo in lotes)
         else:
+            d["motivo_exclusion"] = f"importe base {_eur2(base)} sin IVA ≥ {_eur0(limite)}"
+            excluidas.append(d)
             continue
         embudo["frontera"] += 1
         frontera.append(d)
-    return {"embudo": embudo, "candidatas": candidatas, "frontera": frontera}
+    return {"embudo": embudo, "candidatas": candidatas, "frontera": frontera, "excluidas": excluidas}
