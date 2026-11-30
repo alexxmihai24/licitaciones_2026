@@ -7,7 +7,7 @@
   {"slug": "006_26001719-9d51f8", "porque": "Oficina técnica para los proyectos web del ICUB (Grec y otros, en Drupal), sin desarrollo, por 57.953,80 €. Es la que más tiempo deja para preparar la oferta, porque cierra el 28/12. El freno es la solvencia, 417.267 € de volumen de negocio, que obliga a ir con un socio. Además hay que aclarar si el ENS es de nivel bajo o medio, porque el pliego dice las dos cosas."}
  ],
  "sin_pliego": {
-  "PcPG_2026_829652-08e61d": "El feed agregado de Galicia no enlaza los pliegos, y el robots.txt de contratosdegalicia.gal no permite descargarlos de forma automatizada, así que no los he rastreado. Además, el feed da 29.040 € como importe sin IVA, pero esa cifra es con IVA: el valor estimado es 24.000 € (24.000 × 1,21 = 29.040)."
+  "PcPG_2026_829652-08e61d": "El feed estatal no enlaza los pliegos y la Plataforma de Contratos Públicos de Galicia no ofrece un canal automatizado para descargarlos: su robots.txt no permite rastrear las fichas. Los datos de la licitación se completaron con su RSS oficial y los pliegos pasaron a la cola de revisión humana. Además, el feed da 29.040 € como importe sin IVA, pero esa cifra es con IVA: el valor estimado es 24.000 € (24.000 × 1,21 = 29.040)."
  },
  "limites": [
   "Importe: tomé el presupuesto base sin IVA. Con IVA, la de Calvià (60.450 € sin IVA) pasaría de 70.000 €; por valor estimado, Mobility Lab (42.000 € más una prórroga: 84.000 €) también quedaría fuera.",
@@ -15,7 +15,7 @@
   "Tema: el filtro mira el CPV y el título. Con Claude Code auditamos los 42 títulos dudosos del día que no pasaban el filtro: aparecieron 2 que faltaban y el filtro se amplió, con sus tests. Aun así, una licitación con un CPV ajeno y un título genérico podría escaparse.",
   "Procedimiento: el feed usa el código 14, que no figura en la lista oficial (versión 2.07). Los cuatro pliegos que lo llevan citan el art. 159.6 LCSP, así que aparece como abierto simplificado abreviado.",
   "Cierre: casi ningún pliego da la fecha, solo un plazo («10 días hábiles»). La fecha y la hora salen del anuncio oficial.",
-  "Galicia: los pliegos de AMTEGA quedan pendientes de descarga manual (ver su ficha).",
+  "Galicia: su plataforma no ofrece un canal automatizado para los pliegos. El sistema usa su RSS oficial para los datos y manda los pliegos a la cola de revisión humana; he preparado una petición a la AMTEGA para que abran un canal de reutilización.",
   "Robots.txt: PLACSP los prohíbe para el portal web; usé solo sus feeds de datos abiertos y los documentos que el propio feed enlaza, a un ritmo de una petición por segundo y con un User-Agent identificable. En Cataluña respeté el Crawl-delay y la franja horaria que pide su robots.txt."
  ]
 }

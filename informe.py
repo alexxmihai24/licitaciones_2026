@@ -135,9 +135,11 @@ def cargar(dir_data):
         (fuera if t["grupo"] == "fuera" else fichas).append(f)
     orden = {"nucleo": 0, "periferico": 1}
     fichas.sort(key=lambda f: (orden.get(f["grupo"], 2), f.get("cierre") or "9999"))
+    opcional = lambda n: leer(n) if (dir_data / n).exists() else {}
     return {"generado": datetime.now().isoformat(timespec="seconds"), "embudo": sel["embudo"],
             "licitaciones": fichas, "frontera": sel["frontera"], "fuera": fuera,
-            "excluidas": sel.get("excluidas") or [], "notas": notas}
+            "excluidas": sel.get("excluidas") or [], "notas": notas,
+            "revision_humana": opcional("revision_humana.json"), "autonomicas": opcional("autonomicas.json")}
 
 
 # ---------- Excel ----------
@@ -241,6 +243,8 @@ def _metodo_filas(datos):
                     "superan 70.000 €."),
         ("Pliegos", "PCAP y PPT descargados desde los enlaces del propio feed; texto con pdftotext; lectura con "
                     "subagentes de Claude Code, citando página."),
+        ("Revisión humana", "; ".join(f"{s}: {r.get('estado')}" for s, r in (datos.get("revision_humana") or {}).items())
+                            or "Ninguna licitación la necesitó"),
         ("Generado", datos["generado"]),
     ]
 
@@ -331,7 +335,31 @@ def _plazo(faltan):
     return " (cierra hoy)" if faltan == 0 else (" (en 1 día)" if faltan == 1 else f" (en {faltan} días)")
 
 
-def _ficha(f, hoy, sin_pliego):
+def _autonomica(a):
+    if not a:
+        return ""
+    partes = [f"procedimiento {a['procedimiento']}" if a.get("procedimiento") else "",
+              f"publicada el {a['publicacion']}" if a.get("publicacion") else "",
+              f"cierre {a['cierre']}" if a.get("cierre") else "",
+              f"importe {a['importe']}" if a.get("importe") else ""]
+    return f'<p class="fuente">{e(a.get("fuente"))}: {e("; ".join(p for p in partes if p))}.</p>'
+
+
+def _cola(datos):
+    por_slug = {f["slug"]: f for f in datos["licitaciones"]}
+    filas = []
+    for s, r in (datos.get("revision_humana") or {}).items():
+        f = por_slug.get(s)
+        if f:
+            docs = ", ".join(r.get("documentos") or []) or "sin documentos todavía"
+            filas.append(f'<tr><td><a href="#{e(s)}">{e(f["expediente"])}</a></td><td>{e(_corto(f["titulo"], 120))}</td>'
+                         f'<td>{e(r.get("motivo"))}</td><td>{e(r.get("estado"))}: {e(docs)}</td></tr>')
+    intro = ('<p class="intro">Lo que el sistema no puede obtener por un canal automatizado y legítimo pasa a una '
+             f'persona, con el enlace directo. En esta tirada: {len(filas)} de {len(datos["licitaciones"])}.</p>')
+    return intro + _tabla_simple(filas, ["Expediente", "Objeto", "Motivo", "Estado"])
+
+
+def _ficha(f, hoy, sin_pliego, auto=None):
     ex = _ex(f)
     cp, ci, fu = ex.get("cuanto_pagan") or {}, ex.get("cierre") or {}, ex.get("fuentes") or {}
     d = _dia_cierre(f)
@@ -349,7 +377,7 @@ def _ficha(f, hoy, sin_pliego):
     avisos = f.get("avisos") or []
     pie = (f'<p class="pie-ficha">{e(GRUPO.get(f["grupo"], f["grupo"]))}: {e(f.get("motivo_grupo"))} '
            f'Seleccionada por {e(f.get("motivo_tic"))}; CPV {e(" ".join(f.get("cpv") or []))}.'
-           + (f' Avisos del feed: {e("; ".join(avisos))}.' if avisos else "") + "</p>")
+           + (f' Avisos del feed: {e("; ".join(avisos))}.' if avisos else "") + "</p>" + _autonomica(auto))
     if not ex:
         motivo = sin_pliego.get(f["slug"]) or _motivo_sin_extract(f)
         return (f'<article class="ficha {e(f["grupo"])}" id="{e(f["slug"])}">{cab}'
@@ -467,7 +495,9 @@ def html(datos, ruta):
         intro_lista=e(intro),
         lista=_lista(fichas, hoy),
         top=_top(datos),
-        fichas="".join(_ficha(f, hoy, notas.get("sin_pliego") or {}) for f in fichas),
+        cola=_cola(datos),
+        fichas="".join(_ficha(f, hoy, notas.get("sin_pliego") or {}, (datos.get("autonomicas") or {}).get(f["slug"]))
+                       for f in fichas),
         frontera=_frontera(datos),
         metodo=_metodo(datos),
         pie=pie,

@@ -75,6 +75,21 @@ def descargar_docs(l, dir_docs, get=requests.get, pausa=1.0):
     return out
 
 
+RE_MANUAL = re.compile(r"^(PCAP|PPT|OTRO)_\d+\.(pdf|docx|zip)$", re.I)
+
+
+def docs_manuales(dir_docs, ya):
+    """Pliegos aportados por una persona (cola de revisión humana): ficheros TIPO_n.ext que no vienen del feed."""
+    rutas = {str(Path(d["ruta"])) for d in ya if d.get("ruta")}
+    out = []
+    for p in sorted(Path(dir_docs).glob("*")):
+        m = RE_MANUAL.match(p.name)
+        if m and str(p) not in rutas:
+            out.append({"tipo": m.group(1).upper(), "nombre": p.name, "url": None, "ruta": str(p),
+                        "formato": tipo_fichero(p.read_bytes()[:1024]), "origen": "revisión humana"})
+    return out
+
+
 def _docx(ruta):
     with zipfile.ZipFile(ruta) as z:
         if "word/document.xml" not in z.namelist():

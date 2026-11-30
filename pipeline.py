@@ -1,14 +1,18 @@
-"""Reto licitaciones 24/11/2026. Uso: python pipeline.py {descargar|seleccionar|pliegos|validar [slug...]|informe}"""
+"""Reto licitaciones 24/11/2026.
+Uso: python pipeline.py {descargar|seleccionar|autonomicas|pliegos|validar [slug...]|informe}"""
 import argparse
 import gzip
 import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+import requests
+
 import codice
 import feeds
 import filtro
-from pliegos import a_texto, descargar_docs, paginas_relevantes, slug, validar_extract
+import galicia
+from pliegos import a_texto, descargar_docs, docs_manuales, paginas_relevantes, slug, validar_extract
 
 DATA = Path("data")
 RAW = DATA / "raw"
@@ -72,12 +76,40 @@ def _seleccionadas():
             for c in sel["candidatas"] if tri[c["id"]]["grupo"] != "fuera"]
 
 
+def autonomicas(_):
+    """Completa las licitaciones gallegas con el RSS oficial de su plataforma (canal publicado para suscribirse)."""
+    ruta = RAW / "galicia_ultimas-publicacions.rss"
+    if not ruta.exists():
+        r = requests.get(galicia.URL_RSS, headers={"User-Agent": feeds.UA}, timeout=60)
+        r.raise_for_status()
+        ruta.write_bytes(r.content)
+    rss = galicia.leer_rss(ruta.read_bytes())
+    out = {}
+    for c in _seleccionadas():
+        n = galicia.id_galicia(c.get("enlace"))
+        if n:
+            if n in rss:
+                out[slug(c)] = {"fuente": galicia.FUENTE, **rss[n]}
+            else:
+                print(f"{c['expediente']}: no aparece en el RSS de Galicia (puede haber rotado)")
+    _guardar("autonomicas.json", out)
+    print(f"Galicia: {len(rss)} licitaciones en el RSS oficial; {len(out)} de las nuestras completadas")
+
+
 def pliegos(_):
+    revision = {}
     for c in _seleccionadas():
         d = DOCS / slug(c)
         d.mkdir(parents=True, exist_ok=True)
         (d / "feed.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
         docs = descargar_docs(c, d)
+        if not any(x.get("ruta") for x in docs):  # sin canal automatizado: cola de revisión humana
+            manuales = docs_manuales(d, docs)
+            motivo = (galicia.MOTIVO_SIN_PLIEGOS if galicia.id_galicia(c.get("enlace"))
+                      else "El feed oficial no enlaza los pliegos o no se pudieron descargar.")
+            revision[slug(c)] = {"estado": "resuelta" if manuales else "pendiente", "motivo": motivo,
+                                 "documentos": [m["nombre"] for m in manuales], "enlace": c.get("enlace")}
+            docs += manuales
         partes, total = [], 0
         for doc in docs:
             if not doc["ruta"]:
@@ -89,6 +121,9 @@ def pliegos(_):
         (d / "relevante.txt").write_text("\n\n".join(partes), encoding="utf-8")
         marcas = (["ESCANEADO?"] if total < 1000 else []) + ([] if any(x["tipo"] == "PCAP" for x in docs) else ["SIN PCAP"])
         print(f"{slug(c)} | {len(docs)} docs | {','.join(x['formato'] for x in docs)} | {total} car. | {' '.join(marcas)}")
+    _guardar("revision_humana.json", revision)
+    for s, r in revision.items():
+        print(f"Revisión humana: {s} -> {r['estado']} ({r['enlace']})")
 
 
 def validar(a):
@@ -124,8 +159,8 @@ def generar_informe(_):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar), ("pliegos", pliegos),
-                       ("informe", generar_informe)):
+    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar), ("autonomicas", autonomicas),
+                       ("pliegos", pliegos), ("informe", generar_informe)):
         sub.add_parser(nombre).set_defaults(fn=fn)
     v = sub.add_parser("validar")
     v.add_argument("slugs", nargs="*")

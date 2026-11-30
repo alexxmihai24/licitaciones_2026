@@ -1,5 +1,5 @@
 import zipfile
-from pliegos import tipo_fichero, a_texto, paginas_relevantes, validar_extract, slug, descargar_docs
+from pliegos import tipo_fichero, a_texto, paginas_relevantes, validar_extract, slug, descargar_docs, docs_manuales
 from ejemplo_extract import EJEMPLO   # tests/ejemplo_extract.py: el JSON de ejemplo de la Task 6, como dict
 
 
@@ -61,3 +61,14 @@ def test_descarga_con_error_no_rompe(tmp_path):
 
     docs = descargar_docs(l, tmp_path, get=get, pausa=0)
     assert [d["formato"] for d in docs] == ["error", "pdf"] and (tmp_path / "PPT_1.pdf").exists()
+
+
+def test_docs_manuales(tmp_path):
+    # Pliegos aportados por una persona (cola de revisión humana): se recogen si siguen la convención TIPO_n.ext
+    (tmp_path / "PCAP_1.pdf").write_bytes(b"%PDF-1.7 x")
+    (tmp_path / "PCAP_1.txt").write_text("texto")
+    (tmp_path / "PPT_1.pdf").write_bytes(b"%PDF-1.7 y")
+    (tmp_path / "notas.pdf").write_bytes(b"%PDF-1.7 z")
+    ya = [{"ruta": str(tmp_path / "PPT_1.pdf")}]
+    m = docs_manuales(tmp_path, ya)
+    assert [(d["tipo"], d["nombre"], d["formato"], d["origen"]) for d in m] == [("PCAP", "PCAP_1.pdf", "pdf", "revisión humana")]

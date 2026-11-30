@@ -34,7 +34,9 @@ Requisitos:
 python pipeline.py descargar     # recorre los feeds ATOM oficiales hasta el 23/11 (caché en data/raw)
 python pipeline.py seleccionar   # fecha + tema + importe → data/seleccion.json y data/candidatas.md
 #   triaje con Claude Code       → data/triaje.json (grupo y motivo de cada candidata)
-python pipeline.py pliegos       # descarga PCAP/PPT desde los enlaces del feed y saca el texto por página
+python pipeline.py autonomicas   # completa las licitaciones gallegas con el RSS oficial de su plataforma
+python pipeline.py pliegos       # descarga PCAP/PPT desde los enlaces del feed y saca el texto por página;
+#                                  lo que no tiene canal automatizado va a data/revision_humana.json
 #   extracción con subagentes    → data/extract/<slug>.json
 python pipeline.py validar       # comprueba el esquema de cada ficha
 python pipeline.py informe       # Excel + web + PDF
@@ -48,7 +50,8 @@ python -m pytest -q              # 22 tests
 | `feeds.py` | Recorre la cadena `rel="next"` de los feeds ATOM de PLACSP, con caché y parada por fecha |
 | `codice.py` | Convierte cada entrada CODICE en un dict: expediente, órgano, importes, CPV, lotes, cierre, criterios, documentos, anuncios |
 | `filtro.py` | Reglas de selección: fecha del anuncio, importe, tema (CPV y palabras clave en castellano, catalán y gallego) y frontera |
-| `pliegos.py` | Descarga de pliegos, texto por página, páginas relevantes y validación del JSON |
+| `pliegos.py` | Descarga de pliegos, texto por página, páginas relevantes, documentos aportados por una persona y validación del JSON |
+| `galicia.py` | Conector con el canal oficial de la plataforma gallega: sus RSS de suscripción |
 | `informe.py` + `plantilla.html` | Excel, mini web y PDF |
 
 ## Decisiones
@@ -62,7 +65,7 @@ python -m pytest -q              # 22 tests
 
 ## Límites conocidos
 
-- **Galicia (AMTEGA):** el feed no enlaza los pliegos y el robots.txt de su plataforma no permite descargarlos de forma automatizada. Quedan pendientes de descarga manual.
+- **Galicia (AMTEGA):** su plataforma no ofrece un canal automatizado para los pliegos y su robots.txt no permite rastrear las fichas. Los datos salen de su RSS oficial y los pliegos van a la **cola de revisión humana**. Hay preparada una petición de canal de reutilización.
 - **Cierre:** casi ningún pliego da la fecha, solo un plazo. La fecha y la hora salen del anuncio oficial.
 - **Filtro:** mira el CPV y el título. Una licitación con un CPV ajeno y un título genérico podría escaparse. Se auditaron con Claude Code los 42 títulos dudosos del día.
 - **Procedimiento 14:** no figura en la lista oficial de códigos (2.07). Los cuatro pliegos que lo usan citan el art. 159.6 LCSP (abierto simplificado abreviado).

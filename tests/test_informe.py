@@ -70,3 +70,16 @@ def test_plazo_en_singular_y_metodo_honesto(tmp_path):
     t = (tmp_path / "i.html").read_text(encoding="utf-8")
     assert "(en 1 día)" in t and "1 días" not in t
     assert "revisé a mano" not in t.lower() and "comprobación a mano" not in t.lower()
+
+
+def test_cola_de_revision_humana(tmp_path):
+    datos = {**DATOS, "licitaciones": [GALICIA],
+             "revision_humana": {"G-1": {"estado": "pendiente", "documentos": [],
+                                         "motivo": "La plataforma no ofrece canal automatizado para los pliegos."}},
+             "autonomicas": {"G-1": {"fuente": "RSS oficial de la Plataforma de Contratos Públicos de Galicia",
+                                     "procedimiento": "Aberto simplificado abreviado", "publicacion": "24-11-2026 13:25",
+                                     "cierre": "11-12-2026 14:00", "importe": "29.040,00 €"}}}
+    html(datos, tmp_path / "i.html")
+    t = (tmp_path / "i.html").read_text(encoding="utf-8")
+    assert "Cola de revisión humana" in t and "pendiente" in t and "PcPG/1" in t
+    assert "Aberto simplificado abreviado" in t and "RSS oficial" in t
