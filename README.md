@@ -65,7 +65,7 @@ python -m pytest -q              # 22 tests
 
 ## Límites conocidos
 
-- **Galicia (AMTEGA):** su plataforma no ofrece un canal automatizado para los pliegos y su robots.txt no permite rastrear las fichas. Los datos salen de su RSS oficial y los pliegos van a la **cola de revisión humana**. Hay preparada una petición de canal de reutilización.
+- **Galicia (AMTEGA):** su plataforma no ofrece un canal automatizado para los pliegos y su robots.txt no permite rastrear las fichas. Los datos salen de su RSS oficial y los pliegos van a la **cola de revisión humana** (en esta tirada, resuelta: 1 de 17). Hay preparada una petición de canal de reutilización.
 - **Cierre:** casi ningún pliego da la fecha, solo un plazo. La fecha y la hora salen del anuncio oficial.
 - **Filtro:** mira el CPV y el título. Una licitación con un CPV ajeno y un título genérico podría escaparse. Se auditaron con Claude Code los 42 títulos dudosos del día.
 - **Procedimiento 14:** no figura en la lista oficial de códigos (2.07). Los cuatro pliegos que lo usan citan el art. 159.6 LCSP (abierto simplificado abreviado).
