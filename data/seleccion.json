@@ -5,7 +5,8 @@
   "tic": 43,
   "bajo_limite": 19,
   "frontera": 2,
-  "retiradas_tic": 0
+  "retiradas_tic": 0,
+  "entradas_leidas": 20044
  },
  "candidatas": [
   {
@@ -1605,5 +1606,5 @@
   }
  ],
  "eliminadas": 9,
- "generado": "2026-11-29T20:51:55"
+ "generado": "2026-11-30T05:53:34"
 }

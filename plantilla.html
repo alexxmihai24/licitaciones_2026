@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$titulo_pagina</title>
+<meta name="description" content="$descripcion">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root {
+  --papel: #ffffff;
+  --tinta: #221e33;
+  --sello: #4a3aa7;
+  --sello-suave: #efedfa;
+  --pizarra: #6e6a80;
+  --linea: #e4e1ee;
+  --ambar: #a86200;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 17px; line-height: 1.55;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+a { color: var(--sello); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--sello); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0; }
+h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; margin: 72px 0 8px; }
+h2 + .intro { color: var(--pizarra); max-width: 68ch; margin: 0 0 24px; }
+p { margin: 0 0 12px; }
+.cifra, table { font-variant-numeric: tabular-nums; }
+
+/* Cabecera */
+.cabecera { padding: 56px 0 8px; }
+.cabecera .fecha { color: var(--pizarra); margin: 0 0 14px; }
+h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 800; letter-spacing: -0.025em; max-width: 21ch; }
+.nota { font-size: 1.14rem; max-width: 62ch; margin: 28px 0 0; }
+.nota p { margin-bottom: 14px; }
+.firma { font-weight: 600; }
+
+/* Regla de plazos: lo único llamativo de la página */
+.plazos { margin: 44px 0 0; }
+.plazos figcaption { color: var(--pizarra); font-size: .95rem; max-width: 70ch; margin-top: 10px; }
+.regla-scroll { overflow-x: auto; }
+.regla { position: relative; height: 270px; min-width: 680px; margin: 0 12px; }
+.regla .pasado { position: absolute; left: 0; bottom: 44px; height: 216px; background: var(--sello-suave); }
+.regla .eje { position: absolute; left: 0; right: 0; bottom: 44px; border-top: 2px solid var(--tinta); }
+.regla .dia { position: absolute; bottom: 22px; transform: translateX(-50%); font-size: .82rem; color: var(--pizarra); white-space: nowrap; }
+.regla .dia::before { content: ""; position: absolute; left: 50%; top: -8px; height: 6px; border-left: 1px solid var(--pizarra); }
+.regla .dia.alt { bottom: 2px; }
+.regla .dia.alt::before { top: -28px; height: 26px; }
+.regla .hoy { position: absolute; bottom: 44px; height: 222px; border-left: 2px dashed var(--tinta); }
+.regla .hoy span { position: absolute; top: -4px; left: 8px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.regla .inicio { position: absolute; left: 6px; top: 10px; font-size: .85rem; color: var(--pizarra); }
+.punto {
+  position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  transform: translateX(-50%); bottom: calc(52px + var(--fila) * 20px);
+  border: 2px solid var(--sello); background: var(--papel);
+}
+.punto.nucleo { background: var(--sello); }
+.punto.urgente { border-color: var(--ambar); }
+.punto.urgente.nucleo { background: var(--ambar); }
+.punto:hover, .punto:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .9rem; color: var(--pizarra); margin: 6px 12px 0; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--sello); margin-right: 6px; vertical-align: -1px; }
+.leyenda i.nucleo { background: var(--sello); }
+.leyenda i.urgente { border-color: var(--ambar); }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th { text-align: left; font-weight: 600; color: var(--pizarra); border-bottom: 2px solid var(--tinta); padding: 8px 10px 8px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--linea); padding: 10px 10px 10px 0; vertical-align: top; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.lista td:first-child { white-space: nowrap; }
+.encaje { white-space: nowrap; }
+.medidor { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: 1px; }
+.medidor b { width: 6px; height: 12px; background: var(--linea); }
+.medidor b.on { background: var(--sello); }
+
+/* Por dónde empezaría */
+.top { list-style: none; counter-reset: top; padding: 0; margin: 0; max-width: 72ch; }
+.top li { counter-increment: top; position: relative; padding: 0 0 18px 48px; }
+.top li::before { content: counter(top); position: absolute; left: 0; top: -4px; font-size: 1.6rem; font-weight: 800; color: var(--sello); }
+.top a { font-weight: 600; }
+
+/* Fichas de expediente */
+.ficha { position: relative; border: 1px solid var(--linea); border-radius: 0 8px 8px 8px; padding: 28px 28px 20px; margin: 76px 0 0; }
+.pestana {
+  position: absolute; left: -1px; top: -37px; height: 37px; padding: 7px 16px 0;
+  background: var(--sello-suave); border: 1px solid var(--linea); border-bottom: 0; border-radius: 8px 8px 0 0;
+  font-weight: 600; color: var(--sello); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.pestana span { color: var(--pizarra); font-weight: 400; margin-right: 6px; }
+.ficha h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; max-width: 60ch; }
+.organo { color: var(--pizarra); margin: 8px 0 0; }
+.claves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin: 20px 0 0; padding: 16px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.claves div { min-width: 0; }
+.claves dt { font-size: .85rem; color: var(--pizarra); }
+.claves dd { margin: 2px 0 0; font-weight: 600; }
+.claves .urgente { color: var(--ambar); }
+.lectura { border-left: 3px solid var(--sello); padding: 2px 0 2px 16px; margin: 22px 0 8px; max-width: 74ch; font-size: 1.05rem; }
+.lectura h4 { font-size: .95rem; font-weight: 800; margin-bottom: 4px; }
+.bloques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 36px; margin-top: 18px; }
+.bloque { min-width: 0; padding-top: 14px; }
+.bloque.ancho { grid-column: 1 / -1; }
+.bloque h4 { font-size: .95rem; font-weight: 800; margin-bottom: 6px; }
+.bloque dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+.bloque dt { color: var(--pizarra); }
+.bloque dd { margin: 0; }
+.fuente { font-size: .85rem; color: var(--pizarra); margin-top: 6px; }
+.formula { margin: 12px 0 0; }
+.alertas { margin: 0; padding-left: 20px; }
+.aviso { background: var(--sello-suave); padding: 14px 16px; border-radius: 6px; margin-top: 18px; max-width: 74ch; }
+.pie-ficha { margin-top: 18px; font-size: .9rem; color: var(--pizarra); }
+
+/* Método */
+.embudo { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; }
+.embudo li { border-top: 2px solid var(--tinta); padding-top: 10px; }
+.embudo strong { display: block; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; }
+.embudo span { color: var(--pizarra); font-size: .92rem; }
+.pasos { max-width: 74ch; padding-left: 22px; }
+.pasos li { margin-bottom: 10px; }
+.prosa { max-width: 72ch; }
+footer { border-top: 1px solid var(--linea); margin-top: 72px; padding-top: 18px; color: var(--pizarra); font-size: .92rem; }
+
+@media screen and (max-width: 760px) {
+  body { font-size: 16px; }
+  main { padding: 0 16px 64px; }
+  .claves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bloques { grid-template-columns: 1fr; }
+  .ficha { padding: 22px 16px 16px; }
+  .lista th:nth-child(2), .lista td:nth-child(2) { display: none; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { font-size: 9.5pt; }
+  main { max-width: none; padding: 0; }
+  .ficha { padding: 16px 18px 12px; }
+  .bloques { gap: 4px 24px; }
+  .lista { table-layout: fixed; }
+  .lista th:nth-child(1) { width: 15%; } .lista th:nth-child(2) { width: 20%; } .lista th:nth-child(3) { width: 32%; }
+  .lista th:nth-child(4) { width: 13%; } .lista th:nth-child(5) { width: 12%; } .lista th:nth-child(6) { width: 8%; }
+  .lista td { padding-right: 8px; }
+  .lista td:first-child { white-space: normal; word-break: break-all; }
+  .medidor { display: none; }
+  h2 { margin-top: 28px; break-after: avoid; }
+  .cabecera { padding-top: 0; }
+  .regla { min-width: 0; }
+  .ficha { break-inside: auto; margin-top: 56px; }
+  .ficha header, .lectura, .bloque, tr { break-inside: avoid; }
+  .salto { break-before: page; }
+  a { color: var(--tinta); }
+  .plataforma::after { content: " " attr(href); font-size: 7.5pt; color: var(--pizarra); word-break: break-all; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="cabecera">
+    <p class="fecha">$fecha_larga</p>
+    <h1>$titular</h1>
+    <div class="nota">$nota</div>
+    $regla
+  </header>
+
+  <section aria-labelledby="t-lista">
+    <h2 id="t-lista">La lista</h2>
+    <p class="intro">$intro_lista</p>
+    $lista
+  </section>
+
+  <section aria-labelledby="t-top">
+    <h2 id="t-top">Por dónde empezaría</h2>
+    $top
+  </section>
+
+  <section aria-labelledby="t-fichas" class="salto">
+    <h2 id="t-fichas">Las fichas</h2>
+    <p class="intro">Cada dato sale del pliego (PCAP o PPT) con su página. Lo que no está en el pliego aparece como «No consta».</p>
+    $fichas
+  </section>
+
+  <section aria-labelledby="t-frontera" class="salto">
+    <h2 id="t-frontera">Lo que quedó fuera, y por qué</h2>
+    <p class="intro">Para que se pueda comprobar: casos frontera del mismo día y lo que descarté en el triaje.</p>
+    $frontera
+  </section>
+
+  <section aria-labelledby="t-metodo">
+    <h2 id="t-metodo">Cómo lo hice</h2>
+    $metodo
+  </section>
+
+  <footer>$pie</footer>
+</main>
+</body>
+</html>

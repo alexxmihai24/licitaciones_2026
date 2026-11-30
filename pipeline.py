@@ -1,4 +1,4 @@
-"""Reto licitaciones 24/11/2026. Uso: python pipeline.py {descargar|seleccionar|pliegos|validar [slug...]}"""
+"""Reto licitaciones 24/11/2026. Uso: python pipeline.py {descargar|seleccionar|pliegos|validar [slug...]|informe}"""
 import argparse
 import gzip
 import json
@@ -50,6 +50,7 @@ def seleccionar(_):
         d["motivo_frontera"] = "retirada del feed después de publicarse (tombstone)"
         r["frontera"].append(d)
     r["embudo"]["retiradas_tic"] = len(ret["candidatas"]) + len(ret["frontera"])
+    r["embudo"]["entradas_leidas"] = len(lics)
     r["eliminadas"] = len(eliminadas)
     r["generado"] = datetime.now().isoformat(timespec="seconds")
     _guardar("seleccion.json", r)
@@ -105,10 +106,23 @@ def validar(a):
     raise SystemExit(1 if errores else 0)
 
 
+def generar_informe(_):
+    import informe
+    datos = informe.cargar(DATA)
+    Path("out").mkdir(exist_ok=True)
+    Path("web").mkdir(exist_ok=True)
+    informe.excel(datos, Path("out/licitaciones_2026-11-24.xlsx"))
+    informe.html(datos, Path("web/index.html"))
+    informe.pdf(Path("web/index.html"), Path("out/informe_licitaciones_2026-11-24.pdf"))
+    sin = [f["expediente"] for f in datos["licitaciones"] if not f["extract"]]
+    print(f"{len(datos['licitaciones'])} fichas ({len(sin)} sin extracción: {sin}) -> out/*.xlsx, web/index.html, out/*.pdf")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar), ("pliegos", pliegos)):
+    for nombre, fn in (("descargar", descargar), ("seleccionar", seleccionar), ("pliegos", pliegos),
+                       ("informe", generar_informe)):
         sub.add_parser(nombre).set_defaults(fn=fn)
     v = sub.add_parser("validar")
     v.add_argument("slugs", nargs="*")
