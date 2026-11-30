@@ -1,0 +1,46 @@
+{
+ "expediente": "2026-02",
+ "que_piden": "Servicio integral de comunicación de Mobility Lab Vitoria-Gasteiz durante 12 meses: plan de comunicación y calendario editorial, gabinete de prensa y relación con medios, comunicación de proyectos (incluido el espacio de datos MOVDATA), contenidos y gestión de LinkedIn y YouTube, newsletters, diseño gráfico, vídeo y foto ligeros y apoyo a eventos, en euskera, castellano e inglés. Sí incluye la gestión integral de la web corporativa: mantenimiento (CMS, plugins, incidencias, copias, accesos), evolución (nuevas páginas y funcionalidades, arquitectura de información, UX), SEO, analítica, rendimiento, accesibilidad e integraciones, y hacer de responsable funcional en la definición, selección e implantación de un CRM (licencias y desarrollos del CRM pueden contratarse aparte). Entregables: informes mensuales con KPIs antes del día 10, memoria anual y repositorio de materiales; presencia en Vitoria una jornada por semana (consultor) y una reunión al mes (responsable).",
+ "cuanto_pagan": {
+  "sin_iva": 42000.0,
+  "con_iva": 50820.0,
+  "duracion": "12 meses desde el día siguiente a la formalización",
+  "prorrogas": "1 año más (una sola prórroga, 42.000 € sin IVA); valor estimado total 84.000 €",
+  "forma_pago": "Mensual: 1/12 del importe de adjudicación + IVA, a mes vencido, por transferencia el día 25 (o siguiente hábil) tras el visto bueno, con vencimiento máximo de 30 días naturales; para cobrar cada factura hay que acreditar el pago de salarios y cotizaciones del personal adscrito"
+ },
+ "baremo": [
+  {"criterio": "Oferta económica", "puntos": "hasta 50", "como_se_calcula": "P = 50 · B0 / BMáx: proporcional a la baja porcentual respecto de la baja máxima no anormal; ofertar al tipo da 0"},
+  {"criterio": "Experiencia acreditada del licitador", "puntos": "hasta 15", "como_se_calcula": "Certificados de buena ejecución en proyectos de espacios de experimentación (máx. 5), de Espacios de Datos (máx. 5) y de movilidad y logística (máx. 5); no fija cuántos certificados dan cada tramo"},
+  {"criterio": "Metodología: enfoque, organización y planificación del servicio (juicio de valor)", "puntos": "hasta 7", "como_se_calcula": "Claridad, coherencia y viabilidad de la metodología, planificación, organización del equipo, coordinación con Mobility Lab y adaptación a nuevas necesidades"},
+  {"criterio": "Metodología: estrategia de comunicación, posicionamiento y dinamización del ecosistema (juicio de valor)", "puntos": "hasta 8", "como_se_calcula": "Propuesta para posicionar a Mobility Lab como referente, oportunidades de visibilidad y eventos, alianzas y dinamización de agentes a nivel local, autonómico, estatal y europeo"},
+  {"criterio": "Metodología: capacidad operativa de comunicación y contenidos (juicio de valor)", "puntos": "hasta 6", "como_se_calcula": "Propuesta de gabinete de prensa, relación con medios, contenidos, redes sociales, newsletters, diseño gráfico, audiovisual y difusión de proyectos"},
+  {"criterio": "Metodología: gestión del entorno web, digital y CRM (juicio de valor)", "puntos": "hasta 6", "como_se_calcula": "Propuesta de gestión, mantenimiento y evolución de la web, SEO, analítica, accesibilidad, rendimiento, seguridad y multilingüe, y enfoque para definir, seleccionar e implantar el CRM"},
+  {"criterio": "Metodología: seguimiento, indicadores y reporting (juicio de valor)", "puntos": "hasta 3", "como_se_calcula": "Indicadores de desempeño, informes periódicos, reuniones de coordinación, memoria anual y gestión de entregables"},
+  {"criterio": "Mejoras sin coste (juicio de valor)", "puntos": "hasta 5", "como_se_calcula": "Planes adicionales de captación y dinamización de agentes (1,5); oportunidades de presencia en eventos, jornadas, grupos de trabajo o proyectos europeos (2,5); formación o mentoring al equipo (1)"}
+ ],
+ "formula_precio": "P = 50 · B0 / BMáx, donde B0 = baja de la oferta en % y BMáx = baja máxima de las ofertas no excluidas por anormales (en %). Proporcional a la baja, sin umbral de saciedad",
+ "baja_temeraria": "Según el número de licitadores (esquema del art. 85 RGLCAP): 1, más de 25 unidades porcentuales por debajo del presupuesto base sin IVA; 2, más de 20 unidades por debajo de la otra oferta; 3, más de 10 unidades por debajo de la media aritmética (excluyendo de la media la que la supere en más de 10) y, en todo caso, baja superior a 25 unidades; 4 o más, más de 10 unidades por debajo de la media, recalculada sin las ofertas que la superen en más de 10 (si quedan menos de 3, media de las 3 más baratas). 5 días hábiles para justificar — Cuadro de Características p.8-9; el PCAP p.9 (cl. 7.4) remite a los arts. 149 LCSP y 85 RGLCAP",
+ "cierre": {
+  "fecha_hora": "09/12/2026 23:59",
+  "donde": "Electrónicamente en la plataforma de contratación de Euskadi (www.contratacion.euskadi.eus), en sobres A, B y C; no se admiten ofertas en papel. El pliego solo fija '15 días naturales desde el día siguiente a la publicación'; la fecha y hora salen del feed (anuncio del 24/11/2026) y coinciden con la ficha de la plataforma"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.3-11",
+  "cuanto_pagan": "Cuadro de Características p.1-2 y p.9-11; PPT p.11; PCAP p.18",
+  "baremo": "Cuadro de Características p.6-8",
+  "cierre": "Feed + Cuadro de Características p.2 y p.4; PCAP p.7"
+ },
+ "solvencia": "Económica: volumen anual de negocios del mejor de los 3 últimos ejercicios ≥ 63.000 € sin IVA, con cuentas anuales depositadas en el Registro Mercantil. Técnica: servicios similares en los 3 últimos años con importe anual acumulado en el año de mayor ejecución ≥ 29.400 € sin IVA; cuentan comunicación, gabinete de prensa, redes y contenidos, diseño gráfico o audiovisual y gestión o mantenimiento de webs (CPV 793, 794, 798, 724), con certificados; las empresas de menos de 5 años pueden acreditarla con la titulación y experiencia del personal — Cuadro p.2-3. Clasificación no exigible (Cuadro p.4); ENS e ISO: no constan. Adscripción de medios obligatoria: responsable de comunicación (grado en periodismo, comunicación, publicidad o marketing digital, 5 años en comunicación, 3 en community management, inglés C1) y consultor digital (3 años en redes, CMS, SEO, analítica y audiovisual; inglés y euskera B2) — PPT p.9-10. Seguro de RC profesional de 150.000 € por siniestro y año; garantía definitiva del 5 % (Cuadro p.9).",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: la web sí entra (mantenimiento del CMS, nuevas páginas y funcionalidades, SEO, analítica y definir un CRM), pero es una de nueve áreas y vale 6 de 100 puntos; el grueso es gabinete de prensa, contenidos, redes y vídeo. Piden un responsable de comunicación con grado y 5 años y un consultor con euskera B2 en Vitoria un día por semana, todo por 42.000 €/año, y 15 puntos son para certificados de proyectos de espacios de datos, movilidad o espacios de experimentación. Solo lo veo en UTE con una agencia de comunicación vasca o como su subcontratista de la parte web (se admite subcontratar prestaciones accesorias hasta el 30 %)."
+ },
+ "alertas": [
+  "El importe, el baremo, la solvencia, los plazos y el pago están en el 'Cuadro de Características' (carátula), un PDF aparte publicado en contratacion.euskadi.eus que no venía en el feed ni está en data/docs; el PCAP_1 solo remite a sus apartados. Lo he descargado y leído: las citas 'Cuadro de Características p.N' son de ese documento.",
+  "Valor estimado: el pliego da 84.000 € (42.000 € + 42.000 € de prórroga; Cuadro p.1); el feed dice 42.000 €. El feed no trae el importe con IVA (50.820 €) ni los criterios.",
+  "Presencialidad en Vitoria: el consultor digital una jornada por semana y el responsable una reunión al mes (PPT p.4); faltar a la jornada semanal es penalidad leve del 1 % (Cuadro p.9). Contenidos en euskera, castellano e inglés, y euskera B2 obligatorio para el consultor (PPT p.6 y p.10).",
+  "Experiencia del licitador (15 puntos de fórmula): cada bloque vale como máximo 5 puntos, pero no dice cuántos certificados hacen falta ni cómo se gradúa (Cuadro p.6-7).",
+  "No entran en el precio: campañas pagadas, producción audiovisual profesional y licencias o desarrollos del CRM, que la Fundación contrataría aparte (PPT p.6-8).",
+  "El pliego habla de 'Programa de Datos Espaciales' y el título del feed de 'Programa del Espacio de Datos'."
+ ]
+}

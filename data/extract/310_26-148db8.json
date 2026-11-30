@@ -1,0 +1,40 @@
+{
+ "expediente": "310/26",
+ "que_piden": "Suministro durante 36 meses de la renovación de las licencias DocuWare on-premise del Ayuntamiento (suscripciones, derechos de uso, actualizaciones y cambios de versión, parches, mantenimiento y soporte del fabricante) para mantener lo ya implantado: archivadores, Desktop Apps y autoarchivado, procesamiento de documentos, Autoindex, usuarios con LDAP/AD, auditoría e integraciones (control de presencia y Servicios Sociales), sin pasar a cloud/SaaS ni perder funcionalidades. Como prestación accesoria, una bolsa de 50 horas de consultoría técnica para actualizar, adaptar o migrar la plataforma, que se consume a demanda durante el contrato y se justifica con partes de trabajo.",
+ "cuanto_pagan": {
+  "sin_iva": 23170.0,
+  "con_iva": 28035.7,
+  "duracion": "36 meses desde la aceptación de la resolución de adjudicación (el PPT fija el periodo 01/01/2027–31/12/2029)",
+  "prorrogas": "No se prevén (el Cuadro no recoge prórroga y la ampliación de plazo 'no procede')",
+  "forma_pago": "Una factura por cada año de licencia más las horas técnicas consumidas y justificadas; factura electrónica por FACe o sede electrónica, conformada por el responsable del servicio; pago en los 30 días siguientes a la expedición"
+ },
+ "baremo": [
+  {"criterio": "Precio", "puntos": "hasta 75", "como_se_calcula": "P = 75 * (PL-Pov) / (PL-Pob); PL = precio de licitación, Pov = oferta a valorar, Pob = oferta más baja. Lineal sobre la baja: la más barata saca 75 y una oferta al tipo, 0"},
+  {"criterio": "Experiencia en DocuWare: años como partner acreditado", "puntos": "hasta 10", "como_se_calcula": "Más de 5 años: 2; más de 10: 5; más de 15: 8; más de 20: 10"},
+  {"criterio": "Experiencia en DocuWare: entornos on-premise de complejidad equivalente", "puntos": "hasta 10", "como_se_calcula": "1-2 entornos: 2; 3-4: 4; 6-7: 8; 8 o más: 10 (5 entornos no tiene tramo)"},
+  {"criterio": "Experiencia en DocuWare: técnicos certificados disponibles", "puntos": "hasta 5", "como_se_calcula": "1 técnico: 1; 2: 3; 3: 4; 4 o más: 5"}
+ ],
+ "formula_precio": "P = 75 * (PL-Pov) / (PL-Pob), donde PL = precio de licitación, Pov = precio de la oferta a valorar y Pob = precio de la oferta más baja. Lineal sobre la baja, sin umbral de saciedad",
+ "baja_temeraria": "Anormal si la oferta es inferior en más de 10 unidades porcentuales a la media aritmética de las ofertas admitidas; se sigue el procedimiento del art. 149 LCSP — Cuadro de características p.11 (el PCAP p.13 remite al Cuadro)",
+ "cierre": {
+  "fecha_hora": "10/12/2026 23:59",
+  "donde": "Electrónicamente en la Plataforma de Contratación del Sector Público, en un único sobre o archivo electrónico. El pliego solo fija '10 días hábiles desde la publicación, hasta las 23:59'; la fecha sale del feed (anuncio del 24/11/2026)"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.1-6; Cuadro de características p.1",
+  "cuanto_pagan": "Cuadro de características p.4-5 y p.13-14; PPT p.1 y p.5; PCAP p.4 y p.22",
+  "baremo": "Cuadro de características p.8-10; Anexos p.2 (modelo de oferta)",
+  "cierre": "Feed (PLACSP) + Cuadro de características p.6-8"
+ },
+ "solvencia": "Económica: volumen anual de negocios del mejor de los 3 últimos ejercicios ≥ valor estimado (23.170 €). Técnica: suministros de naturaleza similar con importe anual acumulado, en el año de mayor ejecución de los últimos 5, ≥ presupuesto de licitación. En ambos casos no se exige acreditarlo (art. 159.6.b LCSP) — Cuadro p.3. Pero el PPT exige al adjudicatario, y hay que documentarlo en el sobre bajo pena de exclusión: ISO/IEC 27001 e ISO 9001 o equivalentes vigentes, y ser partner oficial de DocuWare nivel Gold o equivalente con experiencia demostrable, con carta del fabricante si procede — PPT p.4-5; Cuadro p.8 y p.12. Sin habilitación empresarial ni garantías; ENS y clasificación: no constan; subcontratación no permitida (Cuadro p.16).",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: es reventa de licencias DocuWare (17.170 € de los 23.170 €) más 50 horas de técnico a 120 €/h, y exige ser partner oficial DocuWare Gold o equivalente con ISO 27001 e ISO 9001, sin poder subcontratar. Los 25 puntos que no son precio premian años como partner, instalaciones on-premise y técnicos certificados en DocuWare, así que está pensado para un partner veterano del fabricante. No merece la pena preparar oferta."
+ },
+ "alertas": [
+  "PCAP_1 es el pliego tipo del Ayuntamiento y deja todos los datos concretos (importe, baremo, solvencia, plazos, pago, bajas) al 'Cuadro de características del PCAP', un PDF aparte publicado en PLACSP que no está en data/docs. Lo he descargado y leído: las citas 'Cuadro de características p.N' son de ese documento y 'Anexos p.N' del de anexos.",
+  "Duración: el Cuadro (p.5 y p.13) cuenta 36 meses desde la aceptación de la adjudicación, pero el PPT (p.1) fija el periodo 01/01/2027–31/12/2029. Tramitación anticipada (Cuadro p.4).",
+  "Criterio de entornos on-premise: hay tramos para 1-2, 3-4, 6-7 y 8 o más entornos; 5 entornos no puntúa (Cuadro p.9). Tampoco dice cómo se acreditan los años de partner, los entornos y los técnicos, que se declaran en el modelo de oferta (Anexos p.2).",
+  "El Cuadro dice que no se exige acreditar solvencia (art. 159.6.b), pero el punto 13 del PPT pide ISO 27001, ISO 9001 y partner DocuWare Gold, y el Cuadro exige documentarlo en el sobre: en la práctica es un requisito de admisión."
+ ]
+}

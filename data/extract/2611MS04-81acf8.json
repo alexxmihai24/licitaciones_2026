@@ -1,0 +1,38 @@
+{
+ "expediente": "2611MS04",
+ "que_piden": "Renovación por un año de las suscripciones Red Hat que la CCMA tiene en mantenimiento hasta el 14/01/2027: 17 Red Hat Enterprise Linux Server, Standard (Physical or Virtual Nodes) (contratos Red Hat 10873746, 11254033, 11554391, 12107402, 11545969, 14503223 y 12936324) y 1 Red Hat JBoss Enterprise Application Platform, 16-Core Standard (contrato 11532231). Es un suministro puro: no hay implantación, soporte propio ni otros entregables; la oferta se presenta con precio unitario y total por producto.",
+ "cuanto_pagan": {
+  "sin_iva": 22000.0,
+  "con_iva": 26620.0,
+  "duracion": "1 año, desde la fecha que fije el contrato o, si no la fija, desde la formalización; el PPT pide renovar un año las suscripciones que vencen el 14/01/2027",
+  "prorrogas": "No se prevén",
+  "forma_pago": "Transferencia el día 30 del mes siguiente a la fecha de la factura; factura electrónica por e.FACT con firma avanzada y número de pedido, fechada como máximo el día 30 del mes en que se ejecute la prestación y recibida antes del día 5 del mes siguiente. No dice si es pago único o fraccionado."
+ },
+ "baremo": [
+  {"criterio": "Precio", "puntos": "100", "como_se_calcula": "La oferta más baja se lleva 100 y el resto, proporcional: P = N·(Om/Ov). Oferta en blanco = importe máximo de licitación; oferta a 0 € se toma como 1 €; superar el importe máximo excluye"}
+ ],
+ "formula_precio": "P = N·(Om/Ov), donde P es la puntuación resultante, N la puntuación máxima (100), Om la oferta más económica y Ov el precio de la oferta que se puntúa. Proporcional inversa, sin umbral de saciedad.",
+ "baja_temeraria": "Anormal o desproporcionada la oferta cuyo precio sea un 20 % inferior a la media de las ofertas presentadas (cita el art. 149 LCSP); se pide informe justificativo en un máximo de 5 días hábiles y la Mesa puede excluirla — PCAP p.21 (remisión desde PCAP p.7)",
+ "cierre": {
+  "fecha_hora": "09/12/2026 13:00",
+  "donde": "Electrónicamente, con la herramienta Sobre Digital de la Plataforma de Contractació Pública de la Generalitat de Catalunya (perfil de contratante CCMASA); se admiten ofertas hasta las 13:00:59"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.1; PCAP p.18 y p.25",
+  "cuanto_pagan": "PCAP p.2, p.8-9 y p.18-19; PPT p.1",
+  "baremo": "PCAP p.20-21",
+  "cierre": "PCAP p.4-5 (coincide con el feed)"
+ },
+ "solvencia": "No se exige: el apartado E1 dice «No aplica» (PCAP p.19). Se presenta un único fichero con declaración de ausencia de conflicto de intereses (Anexo 1), oferta económica (Anexo 2) y certificados positivos de AEAT y TGSS (PCAP p.19). Sin garantía definitiva (PCAP p.21). No se pide ENS, clasificación, ISO ni ser partner de Red Hat.",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: es reventa pura de 17 suscripciones RHEL Server y 1 JBoss EAP por 22.000 €, y el precio es el 100 % de la nota con fórmula proporcional. Gana quien tenga mejor precio de mayorista Red Hat; el propio pliego calcula un beneficio industrial del 6 % (1.320 €) y nosotros no aportamos nada técnico. No piden solvencia, así que entrar es fácil, pero solo compensa si tenemos un mayorista Red Hat con buen descuento."
+ },
+ "alertas": [
+  "Referencias cruzadas erróneas en el PCAP: el criterio de precio remite al modelo del «Anexo 4», pero el modelo de oferta es el Anexo 2 (PCAP p.19, p.20 y p.25); la cláusula 16 manda las condiciones especiales de pago al apartado J y la revisión de precios al K, pero en el cuadro están al revés (J = revisión de precios, K = condiciones de pago; ambos «No») (PCAP p.9 y p.21-22).",
+  "Procedimiento: la portada dice «procediment obert simplificat» y el cuadro D «Obert Més Simplificat» (PCAP p.1 y p.19); el feed lo da como 999 (otros).",
+  "El pliego no fija fecha de inicio: las suscripciones actuales vencen el 14/01/2027 (PPT p.1) y la adjudicación se hace en 15 días desde la apertura (PCAP p.7). Margen justo para tramitar la renovación con Red Hat sin corte.",
+  "Desglose del presupuesto: costes directos 17.600 €, indirectos 3.080 €, beneficio industrial 1.320 € (6 %) (PCAP p.18-19). Valor estimado = presupuesto = 22.000 € sin IVA.",
+  "Consultas hasta el 04/12/2026 por el tablón de preguntas del perfil de contratante (PCAP p.5)."
+ ]
+}

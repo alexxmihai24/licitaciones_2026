@@ -32,6 +32,20 @@ def test_validar_extract():
     assert {"falta baremo", "encaje inválido: altísimo"} <= set(validar_extract(malo))
 
 
+def test_anexos_del_pcap_se_descargan_aunque_haya_pcap(tmp_path):
+    # Universidad de Sevilla: el PCAP es un modelo genérico y los datos están en "04 ANEXOS PCAP.pdf" (tipo OTRO)
+    l = {"docs": [{"tipo": "PCAP", "nombre": "PCAP modelo.pdf", "url": "https://x/1"},
+                  {"tipo": "OTRO", "nombre": "04 ANEXOS PCAP.pdf", "url": "https://x/2"},
+                  {"tipo": "OTRO", "nombre": "Declaración responsable condiciones.docx", "url": "https://x/3"}]}
+
+    class R:
+        content = b"%PDF-1.7"
+        def raise_for_status(self): pass
+
+    docs = descargar_docs(l, tmp_path, get=lambda u, **k: R(), pausa=0)
+    assert [d["url"] for d in docs] == ["https://x/1", "https://x/2"]
+
+
 def test_descarga_con_error_no_rompe(tmp_path):
     l = {"docs": [{"tipo": "PCAP", "nombre": "pcap.pdf", "url": "https://x/roto"},
                   {"tipo": "PPT", "nombre": "ppt.pdf", "url": "https://x/ok"}]}

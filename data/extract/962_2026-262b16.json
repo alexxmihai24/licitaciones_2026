@@ -1,0 +1,42 @@
+{
+ "expediente": "962/2026",
+ "que_piden": "Mantenimiento on-site durante 2027 del equipamiento de la sede del Parlamento Vasco (Vitoria-Gasteiz), en 4 lotes: L1 4 servidores Huawei RH2288H (respuesta en 8 h laborables); L2 librerías de cintas IBM (2 TS3200 y 1 TS4300); L3 centralita ShoreTel/Mitel con bolsa de 10 h (gestión de incidencias de voz y administración: cambios de configuración, actualización del software de los dispositivos, informes); L4 entorno HPE SimpliVity 380 Gen10 (2 nodos). Incluye diagnóstico, piezas de repuesto e intervención presencial de ingenieros, con soporte telefónico 8x5; no exige soporte del fabricante. Es solo mantenimiento correctivo y soporte: no hay mantenimiento evolutivo ni desarrollo de aplicaciones.",
+ "cuanto_pagan": {
+  "sin_iva": 45700.0,
+  "con_iva": 55297.0,
+  "duracion": "1 año desde el 1 de enero de 2027 (mantenimiento durante 2027)",
+  "prorrogas": "No se prevén",
+  "forma_pago": "Tanto alzado; pagos parciales semestrales, previa certificación de servicios aprobada por el responsable del contrato (30 días); factura electrónica en el Portal del Proveedor (https://enpresak.legebiltzarra.eus/); abono en 30 días desde la aprobación de la certificación"
+ },
+ "baremo": [
+  {"criterio": "Calidad técnica de la oferta (juicio de valor)", "puntos": "25", "como_se_calcula": "5 pts por cada apartado según su existencia y detalle: índice, versión, autor y contacto; equipamiento a mantener; alcance del servicio; procedimiento de escalado de incidencias (teléfono, web, correo, app); medios humanos y técnicos y certificaciones personales y de empresa"},
+  {"criterio": "Oferta económica", "puntos": "75", "como_se_calcula": "((POE / POV)×75): proporcional; POE = oferta más económica, POV = oferta valorada"}
+ ],
+ "formula_precio": "((POE / POV)×75) — POE = precio de la oferta más económica; POV = precio de la oferta que es objeto de valoración (proporcional inversa)",
+ "baja_temeraria": "Sin umbral por precio (\"En cuanto al precio: no procede\"). Solo se considera anormal la oferta en su conjunto que no garantice las condiciones salariales del personal — PCAP p.12-13. Si se da, trámite del art. 149.4 LCSP con audiencia de máx. 5 días hábiles — PCAP p.27",
+ "cierre": {
+  "fecha_hora": "10/12/2026 14:00",
+  "donde": "Electrónicamente en la plataforma Kontratazio Publikoa Euskadin / Contratación Pública en Euskadi (Registro Telemático de Contratación Electrónica)"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.2-4 + PCAP p.5",
+  "cuanto_pagan": "PCAP p.5-6 + PCAP p.43",
+  "baremo": "PCAP p.12 (cl. 22)",
+  "cierre": "Fecha: anuncio (feed), el PCAP no la fija; lugar: PCAP p.10 y p.22"
+ },
+ "solvencia": "Inscripción en ROLECE o en el Registro de Licitadores de Euskadi a la fecha fin de ofertas (vale la solicitud presentada antes). Económica: volumen anual de negocios en el ámbito del contrato (2023-2025) de al menos L1 4.255 €, L2 13.800 €, L3 19.550 €, L4 14.950 €. Técnica: al menos un servicio similar en 2023-2025 por importe superior a L1 2.500 €, L2 8.000 €, L3 11.500 €, L4 8.500 €; empresas de menos de 5 años: inscripción en registro o art. 90.1 g) y h). Sustituible por clasificación grupo V, subgrupo 3, categoría 1. Hay que dar nombres y cualificación del personal. No se exige ENS ni ISO (el ENS solo aparece en la plantilla del Anexo VII.2 y el contrato no trata datos personales, cl. 18.2). Garantía definitiva del 5 % del precio ofertado sin IVA — PCAP p.6, p.9, p.11-12",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: es mantenimiento hardware on-site (servidores Huawei, librerías IBM, HPE SimpliVity) y de una centralita Mitel en Vitoria, con piezas de repuesto e ingenieros presenciales; pese al título no hay ni evolutivo ni desarrollo. Además prohíbe subcontratar (cl. 18.3), así que habría que poner técnicos propios en Vitoria, y los lotes son pequeños (3.700 a 17.000 € sin IVA)."
+ },
+ "alertas": [
+  "Lotes (sin IVA / con IVA): L1 Huawei 3.700 / 4.477 €; L2 librerías de cintas 12.000 / 14.520 €; L3 Mitel 17.000 / 20.570 €; L4 HPE SimpliVity 13.000 / 15.730 €. Se puede licitar a todos, sin oferta integradora; se rechaza la oferta que supere el presupuesto del lote — PCAP p.5-6 y p.11.",
+  "Subcontratación prohibida: lo ejecuta todo el adjudicatario por tratarse de infraestructura crítica — PCAP p.9 (cl. 18.3).",
+  "El título dice 'equipos y aplicaciones informáticas' (CPV 72267100 y partida de mantenimiento de aplicaciones, PCAP p.5), pero el PPT solo cubre mantenimiento hardware y la administración de la centralita Mitel: no hay evolutivo ni desarrollo.",
+  "Errata en el PPT: el lote 1 dice 'mantenimiento hardware… durante el año 2025' (PPT p.2); el punto 2.1 (PPT p.4) y el PCAP (p.6, inicio 1/1/2027) dicen 2027.",
+  "Facturación: el PPT (p.4) dice que se factura 'sobre el total ofertado'; el PCAP fija pagos semestrales (p.6). Manda el PCAP.",
+  "El PCAP no fija fecha de cierre: 10/12/2026 14:00 sale del feed. Consultas sobre los pliegos hasta 6 días antes del cierre — PCAP p.14.",
+  "El PPT (p.5) anuncia las fórmulas 'a continuación' y se corta ahí; el baremo completo solo está en el PCAP (p.12). Los Anexos I.1 (cálculo del presupuesto, PCAP p.54) y I.3 (simulación de fórmulas, PCAP p.56) están en blanco.",
+  "Tramitación anticipada: la adjudicación queda condicionada a que haya crédito en el ejercicio 2027 — PCAP p.5 y p.17."
+ ]
+}

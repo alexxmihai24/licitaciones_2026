@@ -20,6 +20,8 @@ RE_RELEVANTE = re.compile(
     r"solvencia|esquema nacional de seguridad|clasificacion|classificacio")
 RE_PAGINA = re.compile(r"^=== Página (\d+) ===$", re.M)
 RE_NOMBRE_PLIEGO = re.compile(r"pliego|pcap|clausulas|condiciones|plec|clausules")
+# Datos clave publicados aparte del PCAP (Univ. Sevilla: "ANEXOS PCAP"; Santander: "Cuadro de características").
+RE_ANEXO_CLAVE = re.compile(r"anexos?\b.*\b(pcap|pliego)|cuadro (de )?caracteristicas|caratula|quadre de caracteristiques")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
@@ -41,9 +43,9 @@ def tipo_fichero(b):
 
 def _a_elegir(l):
     docs = [d for d in l.get("docs") or [] if d.get("url") and d["tipo"] in ("PCAP", "PPT")]
-    if not any(d["tipo"] == "PCAP" for d in docs):
-        docs += [d for d in l.get("docs") or []
-                 if d.get("url") and d["tipo"] == "OTRO" and RE_NOMBRE_PLIEGO.search(_norm(d.get("nombre") or ""))]
+    regla = RE_ANEXO_CLAVE if any(d["tipo"] == "PCAP" for d in docs) else RE_NOMBRE_PLIEGO
+    docs += [d for d in l.get("docs") or []
+             if d.get("url") and d["tipo"] == "OTRO" and regla.search(_norm(d.get("nombre") or ""))]
     return docs
 
 

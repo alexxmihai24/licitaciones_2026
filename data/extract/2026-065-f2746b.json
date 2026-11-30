@@ -1,0 +1,33 @@
+{
+ "expediente": "2026-065",
+ "que_piden": "Contrato mixto: suscripción SaaS durante 3 años de A3INNUVA Laboral-Nóminas de Wolters Kluwer (hasta 800 trabajadores, 8 usuarios concurrentes) con los módulos de formación y WebServices, para sustituir A3EQUIPO. Incluye implantación (análisis funcional, configuración y migración completa de datos desde A3EQUIPO, en máx. 30 días naturales), mantenimiento y soporte (actualizaciones y cambios legales; atención L-V de 9 a 16 h por teléfono, email y web; disponibilidad del 99,9 %; ANS de 30 min de respuesta y 2 h de solución en críticas) y formación a demanda de los usuarios.",
+ "cuanto_pagan": {
+  "sin_iva": 60450.0,
+  "con_iva": 73144.5,
+  "duracion": "3 años desde la formalización; migración y puesta en marcha en máx. 30 días naturales desde el inicio",
+  "prorrogas": "No se prevén",
+  "forma_pago": "Factura mensual al registro de Calvià 2000 (facturas@calvia2000.es) en 30 días desde la entrega efectiva; conformidad en máx. 30 días y pago en máx. 30 días desde la aprobación de la conformidad"
+ },
+ "baremo": [
+  {"criterio": "Precio (valoración económica)", "puntos": "hasta 80", "como_se_calcula": "(OfM / OfP) × 80: proporcional inversa a la oferta más baja válida"},
+  {"criterio": "Demo práctica: conocimiento funcional de A3INNUVA", "puntos": "hasta 4", "como_se_calcula": "Manejo real de altas, conceptos retributivos, cálculo y regularización de nóminas, cotización, IRPF y rectificación de errores; uso de IA para gestionar consultas. Escala 100/75/50/25/0 %"},
+  {"criterio": "Demo práctica: diagnóstico y resolución de incidencias", "puntos": "hasta 5", "como_se_calcula": "Metodología: identificar el origen, comprobar, valorar consecuencias, aplicar la solución y verificar que queda resuelta"},
+  {"criterio": "Demo práctica: conocimiento de la normativa laboral, fiscal y de Seguridad Social", "puntos": "hasta 3", "como_se_calcula": "Identificar las implicaciones de los supuestos, su tratamiento en la aplicación y cuándo escalar a un especialista. Escala 100/75/50/25/0 %"},
+  {"criterio": "Demo práctica: organización del soporte, priorización y escalado", "puntos": "hasta 5", "como_se_calcula": "Registro y trazabilidad, clasificación, prioridad, asignación de nivel, coordinación y seguimiento hasta el cierre; atención especial a incidencias que comprometan el cierre o el pago de nóminas"},
+  {"criterio": "Demo práctica: comunicación y atención al usuario", "puntos": "hasta 3", "como_se_calcula": "Claridad de las explicaciones, detección de la necesidad del usuario y adecuación de las instrucciones. Escala 100/75/50/25/0 %"}
+ ],
+ "formula_precio": "(OfM / OfP) x PUN  (PUN = 80 puntos; OfM = importe de la oferta menor válida; OfP = importe de la oferta del licitador). Proporcional inversa",
+ "baja_temeraria": "Remite a los parámetros reglamentarios sin umbral propio: apdo. K, 'Los indicados reglamentariamente' (art. 149 LCSP; art. 85 RGLCAP) — PCAP p.7",
+ "cierre": {"fecha_hora": "09/12/2026 23:59", "donde": "Licitación electrónica en la Plataforma de Contratación del Sector Público (herramienta de presentación electrónica de ofertas). El PCAP da 15 días naturales desde la publicación en el perfil y hora límite 23:59; la fecha sale del feed"},
+ "fuentes": {"que_piden": "PPT p.1-5", "cuanto_pagan": "PCAP p.2-4 (A, A.5, B.1, D), p.8 (O); PPT p.5", "baremo": "PCAP p.12-14", "cierre": "Feed (fecha) + PCAP p.6-7 (apdo. I)"},
+ "solvencia": "Económica: volumen anual de negocio ≥ 90.675,00 € en alguno de los 3 últimos ejercicios (cuentas anuales depositadas). Técnica: suministros de igual o similar naturaleza en los 3 últimos años con importe anual acumulado ≥ 70 % de la anualidad media del contrato (20.150 € → 14.105 €) en el año de mayor ejecución, más ISO 9001 (atención al cliente) e ISO 14001. Habilitación: Partner Gold de Wolters Kluwer para A3INNUVA (PCAP p.6). El PPT añade ISO 27001, ENS de nivel medio, personal acreditado por el fabricante y formador con ≥ 5 años de experiencia (PPT p.1-2). Adscripción de medios (equipo con perfiles y CV) como obligación esencial. Clasificación: no consta",
+ "mi_lectura": {"encaje": "bajo", "texto": "Encaje bajo: es reventa de la suscripción A3INNUVA de Wolters Kluwer con implantación y soporte de nóminas, y la habilitación exige ser Partner Gold del fabricante, además de ISO 9001 e ISO 14001 (el PPT añade ISO 27001 y ENS medio) y 90.675 € de volumen de negocio. El precio pesa 80 puntos, pero los otros 20 son una demo en vivo sobre A3INNUVA resolviendo supuestos de nómina, terreno de distribuidor. No hay desarrollo que aportar: descartar."},
+ "alertas": [
+  "Habilitación: Partner Gold de Wolters Kluwer para A3INNUVA, con relación comercial y autorización del fabricante y personal acreditado por él (PCAP p.6, F.5; PPT p.1): solo pueden licitar distribuidores oficiales.",
+  "El PPT exige también ISO 27001 y ENS de nivel medio (PPT p.1), que no están en la solvencia técnica del PCAP (solo ISO 9001 e ISO 14001, PCAP p.5).",
+  "Solvencia económica incoherente: dice 'una vez y media el valor anual' pero fija 90.675 €, que es 1,5 × el valor estimado total de 3 años; sobre la anualidad media (20.150 €) serían 30.225 € (PCAP p.4).",
+  "Los precios unitarios máximos están en el modelo de oferta (MODELO OFERTA.xlsx de la herramienta de presentación), que no está entre los documentos analizados; el PCAP solo da el total de 60.450 € y las anualidades 2027: 22.150 €, 2028: 19.150 €, 2029: 19.150 € (PCAP p.2-3).",
+  "Los 20 puntos de juicio de valor se deciden en una demostración práctica grabada sobre A3INNUVA con supuestos de nómina, agendada la semana siguiente a abrir el sobre mixto; deben intervenir personas del equipo de ejecución (PCAP p.12 y p.15).",
+  "Penalidades por ANS: 150 € por incidencia crítica incumplida, 75 € alta, 35 € media, 15 € baja; disponibilidad < 99,9 %: 150 €/mes y < 99,5 %: 300 €/mes; +50 % si ocurre en la segunda quincena (PCAP p.9; PPT p.4)."
+ ]
+}

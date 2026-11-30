@@ -1,0 +1,37 @@
+{
+ "expediente": "26/ANT/59252",
+ "que_piden": "Renovación de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) para docencia en varios centros de la Universidad de Sevilla, con mantenimiento y soporte: dotación de la licencia, soporte técnico telefónico durante el contrato y actualizaciones automáticas de versiones. Sustituye a la licencia vigente del 11/11/2025 al 10/11/2026. Suministro a tanto alzado; no incluye implantación ni desarrollo.",
+ "cuanto_pagan": {
+  "sin_iva": 21098.0,
+  "con_iva": 25528.58,
+  "duracion": "Entrega/puesta a disposición el 11/11/2026 o en la formalización si es posterior; duración hasta el 10/11/2027",
+  "prorrogas": "No se prevén (\"No procede\")",
+  "forma_pago": "Facturación anual anticipada a partir del 1/1/2027; factura electrónica en FACe (DIR3: órgano gestor U01700001, unidad tramitadora U01700208, oficina contable U01700167). Plazo de pago: no consta, el PCAP remite al art. 198 LCSP"
+ },
+ "baremo": [
+  {"criterio": "Precio", "puntos": "100", "como_se_calcula": "La oferta más baja se lleva 100; el resto, Puntos = Puntuación máxima x Oferta más baja / Oferta licitador (proporcional). No hay criterios de juicio de valor ni mejoras"}
+ ],
+ "formula_precio": "Puntos = Puntuación máxima x Oferta más baja / Oferta licitador (proporcional inversa, Puntuación máxima = 100)",
+ "baja_temeraria": "Solo remite al art. 85 RGLCAP (RD 1098/2001), sin umbral propio — Anexos PCAP p.5 (Anexo III)",
+ "cierre": {
+  "fecha_hora": "10/12/2026 18:00",
+  "donde": "Electrónicamente, solo a través de la Herramienta de Preparación y Presentación de ofertas de la PLACSP"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.1 + Anexos PCAP p.1",
+  "cuanto_pagan": "Anexos PCAP p.1-2 + PCAP p.16",
+  "baremo": "Anexos PCAP p.5 (Anexo III)",
+  "cierre": "Fecha: anuncio (feed), el pliego remite al plazo del anuncio (PCAP p.6, Anexos PCAP p.4); lugar: Anexos PCAP p.4"
+ },
+ "solvencia": "No hay que acreditarla si se está inscrito en ROLECE o en el Registro de Licitadores de Andalucía con los datos necesarios (se admiten no inscritos). Económica: volumen anual de negocios de al menos 1 vez el valor estimado (21.098 €). Técnica: servicios del mismo tipo en los 3 últimos años, con importe anual acumulado en el año de mayor ejecución de al menos el 50 % del valor estimado (10.549 €), coincidiendo los dos primeros dígitos del CPV (48); empresas de menos de 5 años: medios del art. 90 b) a i) LCSP. Sin clasificación ni garantía definitiva. ENS: solo cláusulas generales de seguridad (política de seguridad de la US, confidencialidad, incidentes, plan de contingencias), sin certificación — Anexos PCAP p.1-2 y p.6-7",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: es reventa pura de una licencia de fabricante (ChemDraw, 151-300 usuarios) con soporte telefónico y actualizaciones; no hay nada que desarrollar ni implantar. Son 21.098 € sin IVA y el precio pesa 100 puntos con fórmula proporcional: gana quien tenga mejor precio de distribuidor, y sin acuerdo con el fabricante no hay margen."
+ },
+ "alertas": [
+  "Las cifras, el baremo, la baja temeraria y la solvencia no están en PCAP_1.pdf (pliego tipo de la US), sino en '04 ANEXOS PCAP.pdf', documento aparte de PLACSP que no estaba en data/docs. Lo descargué del enlace del feed: 'Anexos PCAP p.N' es la página de ese PDF (7 págs.).",
+  "Plazos desfasados: entrega el 11/11/2026 'o fecha de formalización si fuese posterior' y fin el 10/11/2027; con cierre el 10/12/2026 el contrato dura menos de 12 meses (el feed dice 10 meses; el PPT, un año). La licencia anterior caducó el 10/11/2026 — PPT p.1, Anexos PCAP p.1.",
+  "Archivo único: certificado de registro o declaraciones responsables (Modelos A y B), proposición económica (Modelo C) y documentación técnica de cumplimiento del PPT (no valorable) — Anexos PCAP p.4. El PCAP tipo (p.6) habla de dos o tres sobres; manda el anexo. Los modelos están en '05 Modelos PCAP.docx', tampoco descargado.",
+  "La anualidad 2027 reserva 21.098 € + 4.031,83 € ('IVA no deducible 9%') = 25.129,83 €, menos que los 25.528,58 € del presupuesto con IVA: es contabilidad interna de la US y no cambia el presupuesto base (21.098 € sin IVA) — Anexos PCAP p.1."
+ ]
+}

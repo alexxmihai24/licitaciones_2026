@@ -1,0 +1,55 @@
+{
+ "expediente": "8004330008-2026-0011604",
+ "que_piden": "Suministro en modalidad SaaS de la plataforma de gestión de tickets GLPI para la Diputació de Tarragona y los Consells Comarcals del Camp de Tarragona, Terres de l'Ebre y Baix Penedès durante 4 años: licencia GLPI Network Standard (hasta 50 técnicos y 5.000 activos; los usuarios municipales que abren incidencias no cuentan), hosting en cloud privado del adjudicatario dentro del EEE con disponibilidad mínima del 99 % en horario laboral, y mantenimiento avanzado (resolución de incidencias L-V 8:30-15:00, paradas programadas fuera de ese horario, copia completa diaria con 7 días de retención y sesión informativa en cada actualización). Hay que entregarla operativa desde el primer día (catálogo de servicios, tickets, inventario y base de conocimiento), dar acceso a los datos por réplica de BD o API REST y entregar al final un volcado completo de la BD sin coste.",
+ "cuanto_pagan": {
+  "sin_iva": 57600.0,
+  "con_iva": 69696.0,
+  "duracion": "4 años; inicio previsto el 01/01/2027 (o la fecha de formalización si es posterior)",
+  "prorrogas": "No se prevén",
+  "forma_pago": "Pagos anuales al inicio de cada anualidad de suscripción (2027, 2028, 2029 y 2030), una vez activada y comprobada por los técnicos de la Diputació; factura electrónica Facturae por el punto general de entrada de la Diputació o e.FACT (DIR3 L02000043, unidad tramitadora GE0017682), adjuntando el certificado de estar al corriente con la TGSS. Plazo de pago en días: no consta."
+ },
+ "baremo": [
+  {"criterio": "1. Oferta económica", "puntos": "20", "como_se_calcula": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P, con VP = 1 e IL = 57.600 €; la más baja se lleva 20; importes sin IVA; por encima del presupuesto, excluida"},
+  {"criterio": "2.1 Disponibilidad de la plataforma", "puntos": "hasta 10", "como_se_calcula": "Con documento oficial del proveedor cloud: 99,01-99,49 % = 2; 99,50-99,74 % = 5; ≥ 99,75 % = 10 (mínimo obligatorio 99,00 %)"},
+  {"criterio": "2.2.I Ampliación del horario de soporte", "puntos": "hasta 5", "como_se_calcula": "Opción única: A (2) L-J 8:30-17:30 y V 8:30-15:00; B (3,5) L-V 8:30-17:30 y sábados 9-14; C (5) L-V 8-20 y sábados 9-18"},
+  {"criterio": "2.2.II Paradas de mantenimiento programado", "puntos": "hasta 5", "como_se_calcula": "Opción única: A (2) de 17:00 a 6:00; B (3,5) solo noches L-V 20-6 o sábados hasta las 14:00; C (5) solo fin de semana (sábado 14:00 a domingo 22:00)"},
+  {"criterio": "2.2.III Política de copias de seguridad", "puntos": "hasta 5", "como_se_calcula": "Opción única: A (2) 1 completa/día y 15 días de retención; B (3,5) 2/día y 30 días; C (5) 2/día con regla 3-2-1 y 60 días"},
+  {"criterio": "2.3.I Control remoto integrado en GLPI", "puntos": "10", "como_se_calcula": "Sí/No por declaración: sesión de escritorio remoto lanzada desde el ticket o el activo, sin programa instalado en el PC del usuario"},
+  {"criterio": "2.3.II.a IA para clasificar y enrutar tickets", "puntos": "10", "como_se_calcula": "Sí/No por declaración: lee el texto o correo, categoriza, asigna prioridad y lo envía al grupo de soporte sin intervención humana"},
+  {"criterio": "2.3.II.b Asistente virtual (chatbot con IA generativa o LLM)", "puntos": "5", "como_se_calcula": "Sí/No por declaración"},
+  {"criterio": "2.3.II.c Mantenimiento predictivo de activos", "puntos": "5", "como_se_calcula": "Sí/No por declaración: cruza el histórico de tickets con el inventario para prever fallos y lanzar alertas"},
+  {"criterio": "2.4.I Explotación de datos y analítica integrada", "puntos": "10", "como_se_calcula": "Sí/No por declaración; el PCAP no describe qué se exige"},
+  {"criterio": "2.4.II Integración con SITMUN", "puntos": "5", "como_se_calcula": "Sí/No por declaración: API o mecanismo para que el SITMUN muestre el inventario GLPI en sus capas"},
+  {"criterio": "2.5 Notificaciones push en tiempo real para técnicos", "puntos": "7", "como_se_calcula": "Sí/No por declaración: app nativa o pasarela a Teams, Slack, WhatsApp, Telegram o similar"},
+  {"criterio": "2.5 Gestión documental en movilidad", "puntos": "3", "como_se_calcula": "Sí/No por declaración: foto adjunta al ticket, gestor documental y base de conocimiento desde el móvil"}
+ ],
+ "formula_precio": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P, con VP = 1 e IL = 57.600,00 € (P = 20, puntuación máxima; Ov = oferta valorada y Om = oferta más baja, el PCAP no los define). Lineal sobre la diferencia con la oferta más baja medida contra el presupuesto: cada 576 € (1 % del presupuesto) por encima de la más baja resta 0,2 puntos.",
+ "baja_temeraria": "Se mide sobre la puntuación total y depende del número de licitadores: con 1, anormal si la oferta económica es un 25 % inferior al presupuesto y además la puntuación en los criterios distintos del precio supera el 80 % de la puntuación total; con 2, anormal la que supere en más de un 20 % la puntuación total más baja; con 3 o más, anormal la que supere en más de un 10 % la media aritmética de las puntuaciones (si alguna queda por debajo del 90 % de la media, se excluye y se recalcula la media). Justificación en un máximo de 5 días hábiles — PCAP p.43-44 y p.17",
+ "cierre": {
+  "fecha_hora": "02/12/2026 14:00",
+  "donde": "Electrónicamente, sobre electrónico en la Plataforma de contratación electrónica de la Diputació de Tarragona (https://pdc.diputaciodetarragona.cat/), con alta previa en su registro de licitadores y descarga de su programa de presentación. La fecha sale del feed: el PCAP remite al anuncio de licitación"
+ },
+ "fuentes": {
+  "que_piden": "PPT p.3-8; PCAP p.1",
+  "cuanto_pagan": "PCAP p.3-6, p.21 y p.32; PPT p.8",
+  "baremo": "PCAP p.41-43",
+  "cierre": "Feed (fecha y hora) + PCAP p.1 y p.13 (plataforma)"
+ },
+ "solvencia": "Económica: volumen anual de negocios de al menos 21.600 € en el mejor de los tres últimos ejercicios; técnica: suministros similares por al menos 10.080 € en el año de mayor ejecución de los tres últimos. Al ser abierto simplificado abreviado (art. 159.6 LCSP) no se exige acreditarla con documentos (PCAP p.39). Además, como condición especial de ejecución, cuyo incumplimiento es causa de resolución: ser como mínimo Silver Partner de GLPI, con certificado, y certificación de conformidad ENS de nivel ALTO (PCAP p.46); el cuadro resumen indica ENS nivel MEDIO (PCAP p.2). Sin clasificación ni certificados ISO (PCAP p.39); sin garantía definitiva (PCAP p.5).",
+ "mi_lectura": {
+  "encaje": "bajo",
+  "texto": "Encaje bajo: es reventa de una suscripción GLPI Network Standard con hosting y soporte durante 4 años (14.400 €/año) y el PCAP exige ser como mínimo Silver Partner de GLPI y tener certificación ENS de nivel ALTO (p.46), algo que no se consigue antes del cierre del 02/12. Lo atractivo son los 55 puntos de mejoras que son desarrollo (IA para clasificar tickets, chatbot, SITMUN, notificaciones push), pero basta con marcar «Sí» en la declaración para llevárselos, así que todos los marcarán y habrá que hacerlos sin cobrar aparte. Solo lo veo como subcontrata de desarrollo para un Silver Partner que se presente."
+ },
+ "alertas": [
+  "Requisito imprescindible (condición especial de ejecución, causa de resolución): ser como mínimo Silver Partner de GLPI y aportar el certificado (PCAP p.46). No aparece como solvencia, pero deja fuera a quien no sea partner.",
+  "ENS contradictorio: el cuadro resumen fija nivel MEDIO (PCAP p.2) y el Anexo XIII exige certificación de conformidad de nivel ALTO (PCAP p.46).",
+  "Cierre muy próximo: 02/12/2026 14:00 según el feed; el PCAP no fija la fecha y remite al anuncio (PCAP p.13). Hay que darse de alta antes en el registro de licitadores de la plataforma de la Diputació e instalar su programa de sobres.",
+  "Las mejoras (80 puntos) se puntúan solas por declaración Sí/No u opción. Lo previsible es que todos marquen el máximo y se decida por precio, con una fórmula que apenas discrimina (0,2 puntos por cada 576 € de diferencia).",
+  "La anormalidad se mide sobre la puntuación total, no sobre el precio: con 3 o más licitadores, quien marque todas las mejoras puede quedar como anormal si los demás no lo hacen. Con un solo licitador el supuesto no puede darse (las mejoras suman como máximo 80 de 100).",
+  "El criterio 2.4.I «Mejora de la explotación de datos y analítica integrada» (10 puntos) no tiene descripción en el PCAP (p.43).",
+  "El modelo de oferta (Anexo IX, PCAP p.40) recoge las «Eines avançades» como Opción A/B/C, mientras el Anexo XII las define como tres apartados que se suman: II.a 10, II.b 5 y II.c 5 (PCAP p.42).",
+  "El presupuesto está calculado con licencia GLPI Network Standard 3.600 €/año + hosting 4.800 €/año + mantenimiento avanzado 6.000 €/año (PCAP p.32). Las mejoras ofertadas (plugins de IA, SITMUN, push, soporte en sábado) van dentro de ese precio.",
+  "Valor estimado 59.904 €: incluye modificaciones previstas de hasta el 4 % (2.304 €) por más licencias o plugins (PCAP p.3 y p.48).",
+  "Sustituye a un contrato vigente: las licencias deben entrar en vigor al acabar el actual, el 01/01/2027 (PPT p.8)."
+ ]
+}
