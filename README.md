@@ -23,6 +23,10 @@ Reto técnico del proceso de selección **FDE de licitaciones** de Impulsax. El 
 | Tras el triaje (2 núcleo, 15 periféricas) | 17, más 2 descartadas y 2 casos frontera |
 | Excluidas con motivo (para contrastar) | 25: 23 TIC de 70.000 € o más y 2 anuncios previos |
 
+## Tiempo
+
+Lo que pedía el reto (la lista y los 4 bloques) estuvo listo en unos 70 minutos de trabajo efectivo. El resto se dedicó a convertirlo en un sistema, con revisión independiente y una solución para Galicia. **Con el sistema montado, un día nuevo cuesta unos 12–15 minutos**, de los que una persona pone 5–10.
+
 ## Cómo se ejecuta
 
 Requisitos:
